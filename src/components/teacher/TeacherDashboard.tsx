@@ -44,7 +44,11 @@ import {
   getExperimentConfigById,
   getExperimentsByGrade,
 } from "@/modules/experiments/configs";
-import type { GradeLevel, GroupLabRecord } from "@/modules/experiments/types";
+import type {
+  GradeLevel,
+  GroupLabRecord,
+  Semester,
+} from "@/modules/experiments/types";
 import {
   LAB_BROADCAST_CHANNEL,
   downloadAllExperimentLogsCsv,
@@ -65,12 +69,12 @@ const CLASSES = [1, 2, 3, 4, 5, 6, 7, 8];
 const GROUPS = [1, 2, 3, 4, 5, 6];
 
 const GROUP_COLORS = [
-  "#ef4444", // 1모둠: 빨강
-  "#f59e0b", // 2모둠: 주황/호박
-  "#10b981", // 3모둠: 초록
-  "#0ea5e9", // 4모둠: 하늘
-  "#6366f1", // 5모둠: 남색
-  "#a855f7", // 6모둠: 보라
+  "#fb7185", // 1모둠: 로즈
+  "#fbbf24", // 2모둠: 앰버
+  "#34d399", // 3모둠: 에메랄드
+  "#38bdf8", // 4모둠: 스카이
+  "#818cf8", // 5모둠: 인디고
+  "#c084fc", // 6모둠: 바이올렛
 ];
 
 const TEACHER_AUTH_EVENT = "ys-teacher-auth-change";
@@ -99,11 +103,17 @@ export function TeacherDashboard() {
   const [pinError, setPinError] = useState<string>("");
   const [verifyingPin, setVerifyingPin] = useState<boolean>(false);
 
-  // 전담 교사용 학년 / 반 / 단원 필터 상태
-  const [selectedGrade, setSelectedGrade] = useState<GradeLevel>(4);
+  // 전담 교사용 학년 / 학기 / 반 / 단원 필터 상태
+  const [selectedGrade, setSelectedGrade] = useState<GradeLevel>(5);
+  const [selectedSemester, setSelectedSemester] = useState<"all" | Semester>(
+    "all"
+  );
   const [selectedClass, setSelectedClass] = useState<number>(1);
   const [selectedExperimentId, setSelectedExperimentId] = useState<string>(
-    () => getExperimentsByGrade(4)[0]?.id ?? EXPERIMENT_CONFIGS[0].id
+    () =>
+      getExperimentConfigById("sample-dissolution")?.id ??
+      getExperimentsByGrade(5)[0]?.id ??
+      EXPERIMENT_CONFIGS[0].id
   );
 
   const [records, setRecords] = useState<GroupLabRecord[]>([]);
@@ -116,22 +126,26 @@ export function TeacherDashboard() {
   const [confirmReset, setConfirmReset] = useState<boolean>(false);
   const [spotlightGroup, setSpotlightGroup] = useState<number | null>(null);
 
-  const gradeExperiments = useMemo(
-    () => getExperimentsByGrade(selectedGrade),
-    [selectedGrade]
-  );
+  const gradeExperiments = useMemo(() => {
+    const all = getExperimentsByGrade(selectedGrade);
+    if (selectedSemester === "all") return all;
+    return all.filter((c) => c.semester === selectedSemester);
+  }, [selectedGrade, selectedSemester]);
 
   const activeConfig = useMemo(
     () =>
-      getExperimentConfigById(selectedExperimentId) ??
+      gradeExperiments.find((c) => c.id === selectedExperimentId) ??
       gradeExperiments[0] ??
+      getExperimentConfigById(selectedExperimentId) ??
       EXPERIMENT_CONFIGS[0],
     [selectedExperimentId, gradeExperiments]
   );
 
   const handleSelectGrade = (grade: GradeLevel) => {
     setSelectedGrade(grade);
-    const units = getExperimentsByGrade(grade);
+    const units = getExperimentsByGrade(grade).filter(
+      (c) => selectedSemester === "all" || c.semester === selectedSemester
+    );
     if (units.length > 0) {
       setSelectedExperimentId(units[0].id);
       setChartType(units[0].dependentVariable.chartType);
@@ -139,7 +153,17 @@ export function TeacherDashboard() {
     setConfirmReset(false);
   };
 
-  // 초기 조회 + Supabase Realtime(WebSocket) 즉시 반영 + 보조 BroadcastChannel 구독
+  const handleSelectSemester = (sem: "all" | Semester) => {
+    setSelectedSemester(sem);
+    const units = getExperimentsByGrade(selectedGrade).filter(
+      (c) => sem === "all" || c.semester === sem
+    );
+    if (units.length > 0 && !units.some((u) => u.id === selectedExperimentId)) {
+      setSelectedExperimentId(units[0].id);
+      setChartType(units[0].dependentVariable.chartType);
+    }
+  };
+
   useEffect(() => {
     if (!authenticated || !activeConfig) return;
     let cancelled = false;
@@ -284,7 +308,6 @@ export function TeacherDashboard() {
     window.setTimeout(() => setExportNotice(null), 4000);
   };
 
-  // 모둠 번호 -> 기록 매핑
   const recordByGroup = useMemo(() => {
     const map = new Map<number, GroupLabRecord>();
     for (const r of records) {
@@ -293,7 +316,6 @@ export function TeacherDashboard() {
     return map;
   }, [records]);
 
-  // 전체 모둠 통합 Recharts 데이터 구성 (각 x단계별 1~6모둠 값 + 학급 평균)
   const combinedChartData = useMemo(() => {
     const indep = activeConfig.independentVariables[0];
     return indep.presetValues.map((xVal) => {
@@ -339,19 +361,18 @@ export function TeacherDashboard() {
   const spotlightRecord =
     spotlightGroup !== null ? recordByGroup.get(spotlightGroup) : undefined;
 
-  // 1. 미인증 시 전자칠판 터치 친화형 PIN 잠금 화면 렌더링
   if (!authenticated) {
     return (
-      <div className="flex min-h-screen flex-col bg-slate-950 text-white">
+      <div className="flex min-h-screen flex-col text-white">
         <AppHeader mode="teacher" />
         <main className="flex flex-1 items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900 p-7 shadow-2xl sm:p-8">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/20 text-amber-300">
+          <div className="studio-panel w-full max-w-md rounded-3xl p-7 shadow-2xl sm:p-8">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-500/20 text-amber-300">
               <KeyRound className="h-7 w-7" />
             </div>
 
             <h1 className="mt-4 text-center text-2xl font-black">
-              교사(전자칠판) 모드 입장
+              교사(전자칠판) 4K 모드 입장
             </h1>
             <p className="mt-1.5 text-center text-sm text-slate-400">
               관리자 PIN 번호를 입력하면 우리 반 전체 모둠 실험 대시보드가 열립니다.
@@ -373,7 +394,7 @@ export function TeacherDashboard() {
                   setPinInput(e.target.value);
                 }}
                 placeholder="PIN 번호 입력"
-                className="w-full rounded-2xl border-2 border-slate-700 bg-slate-950 py-3.5 text-center text-2xl font-black tracking-[0.4em] text-amber-300 outline-none focus:border-amber-400"
+                className="telemetry-num w-full rounded-2xl border border-white/15 bg-slate-950/90 py-3.5 text-center text-2xl font-black tracking-[0.4em] text-amber-300 outline-none focus:border-amber-400"
               />
 
               {pinError && (
@@ -382,14 +403,13 @@ export function TeacherDashboard() {
                 </p>
               )}
 
-              {/* 전자칠판 터치용 숫자 키패드 */}
               <div className="mt-5 grid grid-cols-3 gap-2.5">
                 {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((num) => (
                   <button
                     key={num}
                     type="button"
                     onClick={() => handleDigitPress(num)}
-                    className="rounded-2xl bg-slate-800 py-3.5 text-xl font-black text-white transition hover:bg-slate-700 active:scale-95"
+                    className="rounded-2xl border border-white/10 bg-slate-900 py-3.5 text-xl font-black text-white transition hover:bg-slate-800 active:scale-95"
                   >
                     {num}
                   </button>
@@ -397,21 +417,21 @@ export function TeacherDashboard() {
                 <button
                   type="button"
                   onClick={() => setPinInput("")}
-                  className="rounded-2xl bg-slate-800/70 py-3.5 text-sm font-bold text-slate-300 hover:bg-slate-700"
+                  className="rounded-2xl border border-white/10 bg-slate-900/70 py-3.5 text-sm font-bold text-slate-300 hover:bg-slate-800"
                 >
                   초기화
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDigitPress("0")}
-                  className="rounded-2xl bg-slate-800 py-3.5 text-xl font-black text-white transition hover:bg-slate-700 active:scale-95"
+                  className="rounded-2xl border border-white/10 bg-slate-900 py-3.5 text-xl font-black text-white transition hover:bg-slate-800 active:scale-95"
                 >
                   0
                 </button>
                 <button
                   type="button"
                   onClick={() => setPinInput((prev) => prev.slice(0, -1))}
-                  className="flex items-center justify-center rounded-2xl bg-slate-800/70 py-3.5 text-slate-300 hover:bg-slate-700"
+                  className="flex items-center justify-center rounded-2xl border border-white/10 bg-slate-900/70 py-3.5 text-slate-300 hover:bg-slate-800"
                   aria-label="한 글자 지우기"
                 >
                   <Delete className="h-5 w-5" />
@@ -421,7 +441,7 @@ export function TeacherDashboard() {
               <button
                 type="submit"
                 disabled={verifyingPin}
-                className="mt-5 w-full rounded-2xl bg-amber-400 py-3.5 text-base font-black text-slate-950 shadow-md transition hover:bg-amber-300 disabled:opacity-60"
+                className="mt-5 w-full rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 py-3.5 text-base font-black text-slate-950 shadow-lg transition hover:brightness-110 disabled:opacity-60"
               >
                 {verifyingPin ? "PIN 확인 중..." : "전자칠판 대시보드 열기"}
               </button>
@@ -439,27 +459,26 @@ export function TeacherDashboard() {
 
   const indep = activeConfig.independentVariables[0];
 
-  // 2. 인증 완료 시 전자칠판 실시간 통합 대시보드
   return (
-    <div className="flex min-h-screen flex-col bg-slate-100">
+    <div className="flex min-h-screen flex-col">
       <AppHeader mode="teacher" />
 
       <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 sm:px-6">
         {schemaWarning && (
-          <div className="flex items-center gap-2.5 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-900">
-            <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
+          <div className="flex items-center gap-2.5 rounded-2xl border border-amber-400/40 bg-amber-500/15 px-4 py-3 text-xs font-bold text-amber-200">
+            <AlertCircle className="h-4 w-4 shrink-0 text-amber-400" />
             <span>{schemaWarning}</span>
           </div>
         )}
 
         {exportNotice && (
-          <div className="rounded-2xl bg-emerald-600 px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm">
+          <div className="rounded-2xl bg-emerald-500 px-4 py-3 text-center text-sm font-black text-slate-950 shadow-md">
             {exportNotice}
           </div>
         )}
 
-        {/* 상단 컨트롤 바: 전담 수업용 학년 / 반 / 단원 전환 + 연구대회 CSV 다운로드 + 시연 도구 */}
-        <section className="rounded-3xl border border-slate-200 bg-slate-900 p-5 text-white shadow-lg sm:p-6">
+        {/* 상단 4K 컨트롤 바 */}
+        <section className="studio-panel rounded-3xl p-5 text-white sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2.5">
               <span
@@ -475,12 +494,12 @@ export function TeacherDashboard() {
                   : "실시간 채널 연결 중"}
               </span>
               {lastRealtimeTime && (
-                <span className="rounded-full bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-emerald-300">
+                <span className="telemetry-num rounded-full border border-white/10 bg-slate-950/70 px-2.5 py-1 text-[11px] font-bold text-emerald-300">
                   최근 수신: {lastRealtimeTime}
                 </span>
               )}
               <span className="text-xs font-bold text-slate-300 sm:text-sm">
-                성취기준 {activeConfig.achievementStandard.code} ·{" "}
+                2022 개정 · {activeConfig.achievementStandard.code} ·{" "}
                 {activeConfig.unitName}
               </span>
             </div>
@@ -489,7 +508,7 @@ export function TeacherDashboard() {
               <button
                 type="button"
                 onClick={() => void handleExportExperimentCsv()}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-black text-white shadow-xs transition hover:bg-emerald-400"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-black text-slate-950 shadow-sm transition hover:bg-emerald-400"
               >
                 <Download className="h-3.5 w-3.5" />
                 전체 실험 로그 CSV 다운로드
@@ -497,7 +516,7 @@ export function TeacherDashboard() {
               <button
                 type="button"
                 onClick={() => void handleExportSurveyCsv()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-extrabold text-emerald-200 transition hover:bg-emerald-500/25"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-extrabold text-emerald-200 transition hover:bg-emerald-500/25"
               >
                 <FileSpreadsheet className="h-3.5 w-3.5" />
                 설문 로그 CSV
@@ -516,7 +535,7 @@ export function TeacherDashboard() {
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
                   confirmReset
                     ? "bg-rose-600 text-white"
-                    : "bg-slate-800 text-slate-200 hover:bg-slate-700"
+                    : "border border-white/10 bg-slate-900 text-slate-200 hover:bg-slate-800"
                 }`}
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -530,7 +549,7 @@ export function TeacherDashboard() {
                   setTeacherAuthenticated(false);
                   window.dispatchEvent(new Event(TEACHER_AUTH_EVENT));
                 }}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700"
+                className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-slate-900/80 px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800"
               >
                 <Lock className="h-3.5 w-3.5" />
                 잠금
@@ -538,12 +557,11 @@ export function TeacherDashboard() {
             </div>
           </div>
 
-          {/* 학년 · 반 · 단원 즉시 전환 필터 */}
+          {/* 학년 · 학기 · 반 · 2022 개정 32개 단원 선택 */}
           <div className="mt-5 grid gap-4 lg:grid-cols-12">
-            {/* 학년 */}
             <div className="lg:col-span-3">
               <label className="block text-xs font-bold text-slate-400">
-                수업 학년
+                수업 학년 & 학기
               </label>
               <div className="mt-1.5 grid grid-cols-4 gap-1.5">
                 {GRADES.map((g) => (
@@ -551,24 +569,45 @@ export function TeacherDashboard() {
                     key={g}
                     type="button"
                     onClick={() => handleSelectGrade(g)}
-                    className={`rounded-xl py-2 text-sm font-black transition ${
+                    className={`rounded-xl py-2 text-xs font-black transition sm:text-sm ${
                       selectedGrade === g
-                        ? "bg-indigo-500 text-white"
-                        : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                        ? "bg-sky-500 text-slate-950 shadow-sm"
+                        : "border border-white/10 bg-slate-900 text-slate-300 hover:bg-slate-800"
                     }`}
                   >
                     {g}학년
                   </button>
                 ))}
               </div>
+              <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+                {(
+                  [
+                    { key: "all", label: "전체" },
+                    { key: 1, label: "1학기" },
+                    { key: 2, label: "2학기" },
+                  ] as const
+                ).map((s) => (
+                  <button
+                    key={String(s.key)}
+                    type="button"
+                    onClick={() => handleSelectSemester(s.key)}
+                    className={`rounded-lg py-1 text-[11px] font-extrabold transition ${
+                      selectedSemester === s.key
+                        ? "bg-indigo-500 text-white"
+                        : "border border-white/10 bg-slate-950/60 text-slate-400 hover:text-slate-200"
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* 반 */}
             <div className="lg:col-span-4">
               <label className="block text-xs font-bold text-slate-400">
                 수업 학급 (반 선택)
               </label>
-              <div className="mt-1.5 grid grid-cols-4 gap-1.5 sm:grid-cols-8">
+              <div className="mt-1.5 grid grid-cols-4 gap-1.5">
                 {CLASSES.map((c) => (
                   <button
                     key={c}
@@ -579,8 +618,8 @@ export function TeacherDashboard() {
                     }}
                     className={`rounded-xl py-2 text-xs font-black transition ${
                       selectedClass === c
-                        ? "bg-sky-500 text-white"
-                        : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                        ? "bg-emerald-500 text-slate-950 shadow-sm"
+                        : "border border-white/10 bg-slate-900 text-slate-300 hover:bg-slate-800"
                     }`}
                   >
                     {c}반
@@ -589,10 +628,10 @@ export function TeacherDashboard() {
               </div>
             </div>
 
-            {/* 단원 모듈 선택 */}
             <div className="lg:col-span-5">
               <label className="block text-xs font-bold text-slate-400">
-                실험 단원 모듈 ({selectedGrade}학년)
+                2022 개정 실험 단원 모듈 ({selectedGrade}학년 ·{" "}
+                {gradeExperiments.length}개)
               </label>
               <select
                 value={activeConfig.id}
@@ -602,12 +641,12 @@ export function TeacherDashboard() {
                   const cfg = getExperimentConfigById(id);
                   if (cfg) setChartType(cfg.dependentVariable.chartType);
                 }}
-                className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-extrabold text-white outline-none focus:border-indigo-400"
+                className="mt-1.5 w-full rounded-xl border border-white/15 bg-slate-950 px-3.5 py-2.5 text-sm font-extrabold text-white outline-none focus:border-sky-400"
               >
                 {gradeExperiments.map((cfg) => (
                   <option key={cfg.id} value={cfg.id}>
-                    [{cfg.semester}학기 {cfg.unitNumber}단원] {cfg.title} (
-                    {cfg.achievementStandard.code})
+                    [{cfg.semester}학기 {cfg.unitNumber}단원 · {cfg.unitName}]{" "}
+                    {cfg.title} ({cfg.achievementStandard.code})
                   </option>
                 ))}
               </select>
@@ -617,45 +656,45 @@ export function TeacherDashboard() {
 
         {/* 학급 실시간 진행 요약 카드 3종 */}
         <section className="grid gap-4 sm:grid-cols-3">
-          <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
+          <div className="studio-panel flex items-center gap-4 rounded-2xl p-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-indigo-400/35 bg-indigo-500/20 text-indigo-300">
               <Users className="h-6 w-6" />
             </div>
             <div>
-              <div className="text-xs font-bold text-slate-500">
+              <div className="text-xs font-bold text-slate-400">
                 {selectedGrade}학년 {selectedClass}반 참여 모둠
               </div>
-              <div className="text-2xl font-black text-slate-900">
+              <div className="telemetry-num text-2xl font-black text-white">
                 {activeGroupCount}{" "}
                 <span className="text-sm font-bold text-slate-400">/ 6모둠</span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+          <div className="studio-panel flex items-center gap-4 rounded-2xl p-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/35 bg-emerald-500/20 text-emerald-300">
               <ClipboardCheck className="h-6 w-6" />
             </div>
             <div>
-              <div className="text-xs font-bold text-slate-500">
+              <div className="text-xs font-bold text-slate-400">
                 통제변인 점검 완료 모둠
               </div>
-              <div className="text-2xl font-black text-slate-900">
+              <div className="telemetry-num text-2xl font-black text-white">
                 {controlledDoneGroupCount}{" "}
                 <span className="text-sm font-bold text-slate-400">/ 6모둠</span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+          <div className="studio-panel flex items-center gap-4 rounded-2xl p-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-500/20 text-amber-300">
               <CheckCircle2 className="h-6 w-6" />
             </div>
             <div>
-              <div className="text-xs font-bold text-slate-500">
+              <div className="text-xs font-bold text-slate-400">
                 실험 결론 제출 완료
               </div>
-              <div className="text-2xl font-black text-slate-900">
+              <div className="telemetry-num text-2xl font-black text-white">
                 {completedGroupCount}{" "}
                 <span className="text-sm font-bold text-slate-400">/ 6모둠</span>
               </div>
@@ -664,28 +703,28 @@ export function TeacherDashboard() {
         </section>
 
         {/* 전자칠판 메인: 우리 반 1~6모둠 통합 비교 그래프 */}
-        <section className="rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-xs">
+        <section className="studio-panel rounded-3xl p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-black text-slate-900 sm:text-2xl">
+              <h2 className="text-xl font-black text-white sm:text-2xl">
                 📈 {selectedGrade}학년 {selectedClass}반 전체 모둠 실시간 통합 그래프
               </h2>
-              <p className="mt-0.5 text-sm text-slate-500">
-                실험 주제: <strong>{activeConfig.title}</strong> · 가로축:{" "}
+              <p className="mt-0.5 text-sm text-slate-400">
+                실험 주제: <strong className="text-slate-200">{activeConfig.title}</strong> · 가로축:{" "}
                 {indep.name}({indep.unit}) / 세로축:{" "}
                 {activeConfig.dependentVariable.name}(
                 {activeConfig.dependentVariable.unit})
               </p>
             </div>
 
-            <div className="inline-flex rounded-xl bg-slate-100 p-1">
+            <div className="inline-flex rounded-xl border border-white/10 bg-slate-950/70 p-1">
               <button
                 type="button"
                 onClick={() => setChartType("line")}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-extrabold transition ${
                   chartType === "line"
-                    ? "bg-white text-slate-900 shadow-2xs"
-                    : "text-slate-600"
+                    ? "bg-sky-500 text-slate-950 shadow-sm"
+                    : "text-slate-300 hover:text-white"
                 }`}
               >
                 <LineChartIcon className="h-4 w-4" />
@@ -696,8 +735,8 @@ export function TeacherDashboard() {
                 onClick={() => setChartType("bar")}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-extrabold transition ${
                   chartType === "bar"
-                    ? "bg-white text-slate-900 shadow-2xs"
-                    : "text-slate-600"
+                    ? "bg-sky-500 text-slate-950 shadow-sm"
+                    : "text-slate-300 hover:text-white"
                 }`}
               >
                 <BarChart3 className="h-4 w-4" />
@@ -708,14 +747,14 @@ export function TeacherDashboard() {
 
           <div className="mt-5 h-80 w-full min-w-0 sm:h-96">
             {activeGroupCount === 0 ? (
-              <div className="flex h-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-8 text-center">
-                <LineChartIcon className="h-12 w-12 text-slate-300" />
-                <p className="mt-3 text-lg font-extrabold text-slate-700">
+              <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 bg-slate-950/50 p-8 text-center">
+                <LineChartIcon className="h-12 w-12 text-slate-600" />
+                <p className="mt-3 text-lg font-extrabold text-slate-200">
                   아직 {selectedGrade}학년 {selectedClass}반 모둠에서 입력된 측정값이 없습니다.
                 </p>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-slate-400">
                   모둠 태블릿에서 값을 저장하거나 상단의{" "}
-                  <strong>[시연용 1~6모둠 예시 채우기]</strong> 버튼을 누르면 새로고침 없이 즉시 그래프가 그려집니다!
+                  <strong className="text-amber-300">[시연용 1~6모둠 예시 채우기]</strong> 버튼을 누르면 새로고침 없이 즉시 그래프가 그려집니다!
                 </p>
               </div>
             ) : (
@@ -725,16 +764,23 @@ export function TeacherDashboard() {
                     data={combinedChartData}
                     margin={{ top: 16, right: 24, left: 8, bottom: 8 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                     <XAxis
                       dataKey="stepLabel"
-                      tick={{ fontSize: 14, fontWeight: 800, fill: "#1e293b" }}
+                      tick={{ fontSize: 14, fontWeight: 800, fill: "#cbd5e1" }}
                     />
                     <YAxis
                       unit={activeConfig.dependentVariable.unit}
-                      tick={{ fontSize: 13, fontWeight: 700, fill: "#475569" }}
+                      tick={{ fontSize: 13, fontWeight: 700, fill: "#94a3b8" }}
                     />
-                    <Tooltip />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#0f172a",
+                        border: "1px solid rgba(148,163,184,0.3)",
+                        borderRadius: "14px",
+                        color: "#f8fafc",
+                      }}
+                    />
                     <Legend wrapperStyle={{ fontWeight: 700, paddingTop: 8 }} />
                     {GROUPS.map((g, i) => (
                       <Line
@@ -750,10 +796,10 @@ export function TeacherDashboard() {
                     <Line
                       type="monotone"
                       dataKey="학급평균"
-                      stroke="#0f172a"
+                      stroke="#f8fafc"
                       strokeWidth={4}
                       strokeDasharray="6 4"
-                      dot={{ r: 6, fill: "#0f172a" }}
+                      dot={{ r: 6, fill: "#f8fafc" }}
                       connectNulls
                     />
                   </LineChart>
@@ -762,16 +808,23 @@ export function TeacherDashboard() {
                     data={combinedChartData}
                     margin={{ top: 16, right: 24, left: 8, bottom: 8 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                     <XAxis
                       dataKey="stepLabel"
-                      tick={{ fontSize: 14, fontWeight: 800, fill: "#1e293b" }}
+                      tick={{ fontSize: 14, fontWeight: 800, fill: "#cbd5e1" }}
                     />
                     <YAxis
                       unit={activeConfig.dependentVariable.unit}
-                      tick={{ fontSize: 13, fontWeight: 700, fill: "#475569" }}
+                      tick={{ fontSize: 13, fontWeight: 700, fill: "#94a3b8" }}
                     />
-                    <Tooltip />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#0f172a",
+                        border: "1px solid rgba(148,163,184,0.3)",
+                        borderRadius: "14px",
+                        color: "#f8fafc",
+                      }}
+                    />
                     <Legend wrapperStyle={{ fontWeight: 700, paddingTop: 8 }} />
                     {GROUPS.map((g, i) => (
                       <Bar
@@ -790,11 +843,11 @@ export function TeacherDashboard() {
 
         {/* 1~6모둠 개별 실시간 현황 카드 그리드 */}
         <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-black text-slate-900">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-black text-white">
               👥 1~6모둠별 실시간 탐구 현황 및 연구 분석 지표
             </h2>
-            <span className="text-xs font-semibold text-slate-500">
+            <span className="text-xs font-semibold text-slate-400">
               모둠 카드를 누르면 전자칠판 발표용 크게 보기 창이 열립니다.
             </span>
           </div>
@@ -813,21 +866,21 @@ export function TeacherDashboard() {
                 <div
                   key={groupNum}
                   onClick={() => setSpotlightGroup(groupNum)}
-                  className="group cursor-pointer rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-2xs transition hover:border-indigo-400 hover:shadow-md"
+                  className="studio-card-3d group cursor-pointer rounded-3xl p-5 hover:border-sky-400/50"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <span
                         style={{ backgroundColor: GROUP_COLORS[idx] }}
-                        className="flex h-9 w-9 items-center justify-center rounded-xl text-sm font-black text-white shadow-2xs"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl text-sm font-black text-slate-950 shadow-sm"
                       >
                         {groupNum}
                       </span>
                       <div>
-                        <h3 className="text-lg font-black text-slate-900">
+                        <h3 className="text-lg font-black text-white">
                           {groupNum}모둠
                         </h3>
-                        <span className="text-[11px] font-bold text-slate-500">
+                        <span className="telemetry-num text-[11px] font-bold text-slate-400">
                           통제변인 {checkedVars}/{totalVars} · 수정{" "}
                           {rec?.revisionCount ?? 0}회
                         </span>
@@ -836,17 +889,17 @@ export function TeacherDashboard() {
 
                     <div className="flex items-center gap-1.5">
                       {status === "completed" ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/20 px-3 py-1 text-xs font-extrabold text-emerald-300">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           실험 완료
                         </span>
                       ) : status === "measuring" || filled > 0 ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-3 py-1 text-xs font-extrabold text-sky-800">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/35 bg-sky-500/20 px-3 py-1 text-xs font-extrabold text-sky-300">
                           <Clock className="h-3.5 w-3.5" />
                           측정 중 ({filled}/{totalSteps})
                         </span>
                       ) : (
-                        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-500">
+                        <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold text-slate-400">
                           입장 대기
                         </span>
                       )}
@@ -854,18 +907,16 @@ export function TeacherDashboard() {
                     </div>
                   </div>
 
-                  {/* 연구대회 로그 요약 태그 */}
                   <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] font-bold">
-                    <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-0.5 text-indigo-700">
+                    <span className="inline-flex items-center gap-1 rounded-md border border-indigo-400/25 bg-indigo-500/15 px-2 py-0.5 text-indigo-200">
                       <Bot className="h-3 w-3" />
                       AI 코칭 {rec?.aiFeedbackCount ?? 0}회
                     </span>
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600">
+                    <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-slate-300">
                       가상실험 {rec?.simulationLog?.length ?? 0}회
                     </span>
                   </div>
 
-                  {/* 측정값 요약 칩 */}
                   <div className="mt-3 grid grid-cols-3 gap-1.5 sm:grid-cols-5">
                     {indep.presetValues.map((xVal) => {
                       const pt = rec?.dataPoints.find((d) => d.xValue === xVal);
@@ -876,8 +927,8 @@ export function TeacherDashboard() {
                           key={xVal}
                           className={`rounded-xl border p-2 text-center ${
                             hasVal
-                              ? "border-slate-200 bg-slate-50"
-                              : "border-dashed border-slate-200 bg-white"
+                              ? "border-white/15 bg-slate-900/80"
+                              : "border-dashed border-white/10 bg-slate-950/40"
                           }`}
                         >
                           <div className="text-[10px] font-bold text-slate-400">
@@ -885,8 +936,8 @@ export function TeacherDashboard() {
                             {indep.unit}
                           </div>
                           <div
-                            className={`mt-0.5 text-xs font-black ${
-                              hasVal ? "text-slate-900" : "text-slate-300"
+                            className={`telemetry-num mt-0.5 text-xs font-black ${
+                              hasVal ? "text-white" : "text-slate-600"
                             }`}
                           >
                             {hasVal
@@ -898,14 +949,13 @@ export function TeacherDashboard() {
                     })}
                   </div>
 
-                  {/* 모둠 결론 요약 */}
-                  <div className="mt-3.5 rounded-2xl bg-slate-50 p-3 text-xs">
+                  <div className="studio-subpanel mt-3.5 rounded-2xl p-3 text-xs">
                     {rec?.conclusion ? (
-                      <p className="line-clamp-2 font-semibold text-slate-800">
+                      <p className="line-clamp-2 font-semibold text-slate-200">
                         💬 &ldquo;{rec.conclusion}&rdquo;
                       </p>
                     ) : (
-                      <p className="text-slate-400">
+                      <p className="text-slate-500">
                         아직 작성된 실험 결론이 없습니다.
                       </p>
                     )}
@@ -919,23 +969,23 @@ export function TeacherDashboard() {
 
       {/* 전자칠판 모둠 발표 확대 모달 */}
       {spotlightGroup !== null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md">
+          <div className="studio-panel w-full max-w-2xl rounded-3xl p-6 shadow-2xl sm:p-8">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span
                   style={{
                     backgroundColor: GROUP_COLORS[spotlightGroup - 1],
                   }}
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl text-lg font-black text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-2xl text-lg font-black text-slate-950"
                 >
                   {spotlightGroup}
                 </span>
                 <div>
-                  <h3 className="text-2xl font-black text-slate-900">
+                  <h3 className="text-2xl font-black text-white">
                     {selectedGrade}학년 {selectedClass}반 {spotlightGroup}모둠 탐구 발표
                   </h3>
-                  <p className="text-sm font-medium text-slate-500">
+                  <p className="text-sm font-medium text-slate-400">
                     {activeConfig.title} · 변인 수정{" "}
                     {spotlightRecord?.revisionCount ?? 0}회 · AI 코칭{" "}
                     {spotlightRecord?.aiFeedbackCount ?? 0}회
@@ -945,15 +995,15 @@ export function TeacherDashboard() {
               <button
                 type="button"
                 onClick={() => setSpotlightGroup(null)}
-                className="rounded-xl bg-slate-100 p-2 text-slate-600 hover:bg-slate-200"
+                className="rounded-xl border border-white/10 bg-white/10 p-2 text-slate-200 hover:bg-white/20"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200">
+            <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-slate-950/75">
               <table className="w-full text-center text-sm">
-                <thead className="bg-slate-100 font-extrabold text-slate-700">
+                <thead className="bg-white/5 font-extrabold text-slate-300">
                   <tr>
                     <th className="px-3 py-2.5">조작변인 단계</th>
                     {indep.presetValues.map((v) => (
@@ -965,8 +1015,8 @@ export function TeacherDashboard() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-t border-slate-200 font-black text-slate-900">
-                    <td className="bg-slate-50 px-3 py-3 text-xs font-bold text-slate-600">
+                  <tr className="border-t border-white/10 font-black text-white">
+                    <td className="bg-white/5 px-3 py-3 text-xs font-bold text-slate-300">
                       {activeConfig.dependentVariable.name}
                     </td>
                     {indep.presetValues.map((v) => {
@@ -974,7 +1024,10 @@ export function TeacherDashboard() {
                         (d) => d.xValue === v
                       );
                       return (
-                        <td key={v} className="px-3 py-3 text-base">
+                        <td
+                          key={v}
+                          className="telemetry-num px-3 py-3 text-base text-sky-300"
+                        >
                           {pt?.yValue !== null && pt?.yValue !== undefined
                             ? `${pt.yValue}${activeConfig.dependentVariable.unit}`
                             : "-"}
@@ -986,11 +1039,11 @@ export function TeacherDashboard() {
               </table>
             </div>
 
-            <div className="mt-5 rounded-2xl border-2 border-indigo-100 bg-indigo-50/70 p-5">
-              <div className="text-xs font-extrabold text-indigo-600">
+            <div className="mt-5 rounded-2xl border border-sky-400/30 bg-sky-500/10 p-5">
+              <div className="text-xs font-extrabold text-sky-300">
                 우리 모둠이 찾은 규칙성 (결론)
               </div>
-              <p className="mt-2 text-lg font-extrabold text-slate-900">
+              <p className="mt-2 text-lg font-extrabold text-white">
                 {spotlightRecord?.conclusion
                   ? `“${spotlightRecord.conclusion}”`
                   : "아직 결론을 작성하고 있어요."}

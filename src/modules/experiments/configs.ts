@@ -1,22 +1,30 @@
 import type { ExperimentConfig, GradeLevel } from "./types";
-import { g3SpringWeightConfig } from "./g3-spring-weight/config";
-import { g4ShadowSizeConfig } from "./g4-shadow-size/config";
-import { g5DissolutionTempConfig } from "./g5-dissolution-temp/config";
-import { g6ElectromagnetConfig } from "./g6-electromagnet/config";
+import { GRADE_3_2022_CONFIGS } from "./curriculum-2022/grade3";
+import { GRADE_4_2022_CONFIGS } from "./curriculum-2022/grade4";
+import { GRADE_5_2022_CONFIGS } from "./curriculum-2022/grade5";
+import { GRADE_6_2022_CONFIGS } from "./curriculum-2022/grade6";
 import { sampleDissolutionConfig } from "./sample-dissolution/config";
 
 /**
- * 전체 실험 단원 플러그인 메타데이터 목록 (가벼운 순수 설정 객체)
- * 새 실험 모듈을 추가할 때 이곳에 config만 등록하면
- * 서버 API와 클라이언트 화면 양쪽에서 자동으로 학년/단원 목록을 인식합니다.
+ * 2022 개정 교육과정 초등학교 3~6학년 1·2학기 전 단원(총 32단원) 통합 등록소
  */
 export const EXPERIMENT_CONFIGS: ExperimentConfig[] = [
-  g3SpringWeightConfig,
-  g4ShadowSizeConfig,
+  ...GRADE_3_2022_CONFIGS,
+  ...GRADE_4_2022_CONFIGS,
+  ...GRADE_5_2022_CONFIGS,
   sampleDissolutionConfig,
-  g5DissolutionTempConfig,
-  g6ElectromagnetConfig,
-];
+  ...GRADE_6_2022_CONFIGS,
+].sort(
+  (a, b) =>
+    a.grade - b.grade || a.semester - b.semester || a.unitNumber - b.unitNumber
+);
+
+const LEGACY_EXPERIMENT_ID_ALIASES: Record<string, string> = {
+  "g3-spring-weight": "g3-1-force",
+  "g4-shadow-size": "g5-1-light",
+  "g5-dissolution-temp": "sample-dissolution",
+  "g6-electromagnet": "g6-2-electricity",
+};
 
 export function getExperimentsByGrade(grade: GradeLevel): ExperimentConfig[] {
   return EXPERIMENT_CONFIGS.filter((cfg) => cfg.grade === grade).sort(
@@ -27,5 +35,6 @@ export function getExperimentsByGrade(grade: GradeLevel): ExperimentConfig[] {
 export function getExperimentConfigById(
   id: string
 ): ExperimentConfig | undefined {
-  return EXPERIMENT_CONFIGS.find((cfg) => cfg.id === id);
+  const normalizedId = LEGACY_EXPERIMENT_ID_ALIASES[id] ?? id;
+  return EXPERIMENT_CONFIGS.find((cfg) => cfg.id === normalizedId);
 }

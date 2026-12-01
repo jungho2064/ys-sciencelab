@@ -4,6 +4,41 @@ export type GradeLevel = 3 | 4 | 5 | 6;
 export type Semester = 1 | 2;
 export type ThemeColor = "amber" | "sky" | "emerald" | "violet";
 
+export type CurriculumDomain =
+  | "운동과 에너지"
+  | "물질"
+  | "생명"
+  | "지구와 우주"
+  | "과학과 사회";
+
+export type Lab3DScenePreset =
+  | "dissolution"
+  | "spring"
+  | "optics"
+  | "electromagnet"
+  | "thermal"
+  | "astronomy"
+  | "ecology"
+  | "generic";
+
+export type ExperimentIconName =
+  | "Scale"
+  | "Sun"
+  | "Flame"
+  | "Magnet"
+  | "FlaskConical"
+  | "Sparkles"
+  | "Globe"
+  | "Leaf"
+  | "Volume2"
+  | "Thermometer"
+  | "Zap"
+  | "Droplets"
+  | "Mountain"
+  | "ShieldCheck"
+  | "Wind"
+  | "Compass";
+
 export interface IndependentVariableConfig {
   id: string;
   /** 조작변인 이름 (다르게 해야 할 조건) */
@@ -40,7 +75,7 @@ export interface DependentVariableConfig {
 }
 
 export interface ExperimentConfig {
-  /** 고유 모듈 식별자 (폴더명과 동일 권장) */
+  /** 고유 모듈 식별자 */
   id: string;
   /** 대상 학년 (3~6학년) */
   grade: GradeLevel;
@@ -50,6 +85,12 @@ export interface ExperimentConfig {
   unitNumber: number;
   /** 교과서 단원명 */
   unitName: string;
+  /** 2022 개정 교육과정 5대 영역 */
+  domain?: CurriculumDomain;
+  /** 교육과정 구분 */
+  curriculum?: "2022개정";
+  /** 3D 4K 장치 프리셋 */
+  scenePreset?: Lab3DScenePreset;
   /** 실험 주제명 */
   title: string;
   /** 호기심을 자극하는 탐구 질문 */
@@ -58,6 +99,8 @@ export interface ExperimentConfig {
   achievementStandard: {
     code: string;
     description: string;
+    /** 단원 내 추가 성취기준 목록 */
+    relatedCodes?: string[];
   };
   /** 조작변인 목록 (다르게 하는 조건) */
   independentVariables: IndependentVariableConfig[];
@@ -69,10 +112,12 @@ export interface ExperimentConfig {
   safetyNotes: string[];
   /** 규칙성 발견 힌트 */
   inquiryTip: string;
+  /** 교사용 시연 예시 결론 문장 */
+  sampleConclusion?: string;
   /** 학년/단원 테마 색상 */
   themeColor: ThemeColor;
   /** 단원 대표 아이콘 식별자 */
-  iconName: "Scale" | "Sun" | "Flame" | "Magnet" | "FlaskConical" | "Sparkles";
+  iconName: ExperimentIconName;
   /** 가상 실험 시뮬레이션 및 교사용 예시 데이터 산출 함수 */
   simulateValue: (xValue: number) => number;
 }

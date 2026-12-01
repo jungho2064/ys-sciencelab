@@ -30,15 +30,19 @@ export const sampleDissolutionConfig: ExperimentConfig = {
   id: "sample-dissolution",
   grade: 5,
   semester: 1,
-  unitNumber: 4,
+  unitNumber: 3,
   unitName: "용해와 용액",
-  title: "물의 온도에 따른 용해도 (시각적 가상 실험)",
+  domain: "물질",
+  curriculum: "2022개정",
+  scenePreset: "dissolution",
+  title: "물의 온도에 따른 용해도 (3D 4K 가상 실험)",
   subtitle:
-    "물의 온도, 용질(설탕·소금), 물의 양을 조절하며 녹는 양과 비커 바닥에 남는 알갱이를 관찰해요!",
+    "물의 온도, 용질(설탕·소금), 물의 양을 조절하며 투명하게 녹는 양과 비커 바닥에 남는 3D 입자를 관찰해요!",
   achievementStandard: {
-    code: "[6과03-02]",
+    code: "[6과03-01]",
+    relatedCodes: ["[6과03-01]", "[6과03-02]", "[6과03-03]"],
     description:
-      "물의 온도에 따라 용질이 물에 녹는 양이 달라짐을 실험을 통해 설명할 수 있다.",
+      "용해 현상의 의미를 알고, 용질의 종류와 물의 온도에 따라 물에 녹는 용질의 양이 달라짐을 비교할 수 있다.",
   },
   independentVariables: [
     {
@@ -83,6 +87,8 @@ export const sampleDissolutionConfig: ExperimentConfig = {
   ],
   inquiryTip:
     "20°C, 40°C, 60°C, 80°C일 때 각각 몇 숟가락까지 투명하게 녹는지 숫자로 비교해 보고, 설탕과 소금의 차이도 찾아보세요!",
+  sampleConclusion:
+    "물 50mL에서 설탕은 20°C일 때 2숟가락, 80°C일 때 8숟가락이 녹아 온도가 높을수록 많이 녹았습니다.",
   themeColor: "emerald",
   iconName: "FlaskConical",
   simulateValue: (xValue: number) =>

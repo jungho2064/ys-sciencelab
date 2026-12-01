@@ -490,26 +490,19 @@ export async function subscribeToClassRealtimeLogs(params: {
 }
 
 const DEMO_CONCLUSIONS: Record<string, string[]> = {
-  "g3-spring-weight": [
+  "g3-1-force": [
     "추의 개수가 늘어날수록 용수철이 늘어난 길이도 일정하게 길어집니다.",
     "추를 1개 더 걸 때마다 용수철이 약 2cm씩 규칙적으로 늘어났어요!",
     "물체의 무게가 무거울수록 용수철이 더 많이 늘어납니다.",
     "추의 무게가 2배, 3배가 되면 늘어난 길이도 약 2배, 3배가 됩니다.",
     "용수철이 늘어난 길이는 매단 추의 개수에 비례하여 커집니다.",
   ],
-  "g4-shadow-size": [
+  "g5-1-light": [
     "손전등과 물체 사이의 거리가 가까울수록 그림자의 크기가 커집니다!",
     "손전등을 멀리 이동하면 스크린에 생기는 그림자가 점점 작아졌어요.",
     "거리가 멀어질수록 그림자 가로 길이가 줄어드는 규칙을 찾았습니다.",
     "손전등이 10cm일 때 가장 크고 30cm일 때 그림자가 가장 작았어요.",
     "빛이 직진하기 때문에 손전등을 물체에 가까이 대면 그림자가 커집니다.",
-  ],
-  "g5-dissolution-temp": [
-    "물의 온도가 높을수록 물에 녹는 백반의 양이 많아집니다.",
-    "20°C보다 80°C의 뜨거운 물에서 백반이 훨씬 많이 녹았어요!",
-    "온도가 올라갈수록 녹는 백반 숟가락 수가 빠르게 늘어났습니다.",
-    "물의 온도와 백반이 용해되는 양은 온도가 높을수록 커지는 관계예요.",
-    "차가운 물에서는 조금만 녹고 따뜻한 물에서는 많이 녹았습니다.",
   ],
   "sample-dissolution": [
     "물 50mL에서 설탕은 20°C일 때 2숟가락, 80°C일 때 8숟가락이 녹아 온도가 높을수록 많이 녹았습니다.",
@@ -518,7 +511,7 @@ const DEMO_CONCLUSIONS: Record<string, string[]> = {
     "20°C보다 80°C에서 설탕이 4배(2숟가락→8숟가락) 더 많이 용해되는 규칙을 찾았습니다.",
     "가상 실험과 실제 실험 모두 온도가 20°C씩 오를 때마다 설탕이 약 2숟가락씩 더 많이 녹았습니다.",
   ],
-  "g6-electromagnet": [
+  "g6-2-electricity": [
     "직렬로 연결한 전지의 수가 많을수록 전자석에 붙는 클립 수가 많아집니다.",
     "전지를 1개에서 4개로 늘릴수록 전자석의 세기가 점점 강해졌어요!",
     "전지 개수가 늘어날수록 클립이 약 6개씩 더 많이 붙었습니다.",
@@ -540,7 +533,9 @@ export async function seedDemoClassRecords(
 
   const indep = cfg.independentVariables[0];
   const conclusions = DEMO_CONCLUSIONS[cfg.id] ?? [
-    "조작변인이 변함에 따라 실험 결과도 규칙적으로 변했습니다.",
+    cfg.sampleConclusion ??
+      "조작변인이 변함에 따라 실험 결과도 규칙적으로 변했습니다.",
+    `${indep.name}이(가) 변할 때 ${cfg.dependentVariable.name}이(가) 규칙적으로 달라졌습니다.`,
   ];
   const offsets = [-0.2, 0.3, 0.0, -0.4, 0.2, 0.5];
   const nowIso = new Date().toISOString();
