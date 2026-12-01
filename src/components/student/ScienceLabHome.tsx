@@ -419,8 +419,7 @@ export function ScienceLabHome() {
           <div className="space-y-8">
             <section className="grid gap-5 lg:grid-cols-12">
               {/* 학생 빠른 입장 카드 */}
-              <div className="relative overflow-hidden rounded-3xl border border-sky-400/30 bg-gradient-to-br from-indigo-900/80 via-[#0f1d45]/95 to-sky-900/80 p-6 text-white shadow-[0_30px_70px_-15px_rgba(2,132,199,0.35)] backdrop-blur-xl sm:p-8 lg:col-span-8">
-                <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl" />
+              <div className="relative overflow-hidden rounded-3xl border border-sky-400/30 bg-gradient-to-br from-indigo-950 via-[#0d193a] to-slate-900 p-6 text-white shadow-xl sm:p-8 lg:col-span-8">
 
                 <div className="relative inline-flex items-center gap-1.5 rounded-full border border-sky-300/30 bg-sky-500/20 px-3.5 py-1 text-xs font-extrabold text-sky-200">
                   <Rocket className="h-3.5 w-3.5" />

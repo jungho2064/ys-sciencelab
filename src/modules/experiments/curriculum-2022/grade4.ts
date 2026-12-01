@@ -10,7 +10,7 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "자석의 이용",
     domain: "운동과 에너지",
     curriculum: "2022개정",
-    scenePreset: "electromagnet",
+    scenePreset: "bar-magnet",
     title: "자석의 부위 및 거리에 따라 붙는 클립의 수",
     subtitle: "막대자석에서 클립이 가장 많이 붙는 부분과 거리에 따른 힘의 크기는 어떻게 다를까요?",
     achievementStandard: {
@@ -69,7 +69,7 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "물의 상태 변화",
     domain: "물질",
     curriculum: "2022개정",
-    scenePreset: "thermal",
+    scenePreset: "boiling-thermal",
     title: "물이 끓을 때 가열 시간에 따른 물의 온도 변화",
     subtitle: "물을 계속 가열하면 온도는 끝없이 올라갈까요, 끓는 동안 일정할까요?",
     achievementStandard: {
@@ -128,7 +128,7 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "땅의 변화",
     domain: "지구와 우주",
     curriculum: "2022개정",
-    scenePreset: "generic",
+    scenePreset: "land-erosion",
     title: "빗면 경사도에 따라 흐르는 물이 모래를 깎고 쌓는 거리",
     subtitle: "강 상류(가파른 곳)와 하류(완만한 곳)에서는 흐르는 물의 작용이 어떻게 다를까요?",
     achievementStandard: {
@@ -187,7 +187,7 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "다양한 생물과 우리 생활",
     domain: "생명",
     curriculum: "2022개정",
-    scenePreset: "ecology",
+    scenePreset: "microbe-mold",
     title: "온도와 습도 조건에 따른 빵 곰팡이(균류) 번식 면적",
     subtitle: "곰팡이와 세균은 어떤 온도 환경에서 가장 빠르게 자랄까요?",
     achievementStandard: {
@@ -253,7 +253,7 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "밤하늘 관찰",
     domain: "지구와 우주",
     curriculum: "2022개정",
-    scenePreset: "astronomy",
+    scenePreset: "astronomy-moon",
     title: "음력 날짜에 따른 달의 밝은 부분(위상) 비율 변화",
     subtitle: "음력 초승(2일)부터 보름(15일), 그믐(27일)까지 달의 모양은 어떻게 변할까요?",
     achievementStandard: {
@@ -307,7 +307,7 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "생물과 환경",
     domain: "생명",
     curriculum: "2022개정",
-    scenePreset: "ecology",
+    scenePreset: "plant-growth",
     title: "햇빛(비생물 요소)의 양에 따른 식물 싹의 잎 색과 생장량",
     subtitle: "생물 요소(식물)는 비생물 요소인 햇빛의 양에 따라 얼마나 다르게 자랄까요?",
     achievementStandard: {
@@ -360,7 +360,7 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "여러 가지 기체",
     domain: "물질",
     curriculum: "2022개정",
-    scenePreset: "thermal",
+    scenePreset: "balloon-gas",
     title: "물의 온도에 따른 풍선(공기)의 부피 변화",
     subtitle: "공기가 담긴 페트병을 차가운 물과 뜨거운 물에 넣으면 기체의 부피는 어떻게 변할까요?",
     achievementStandard: {
@@ -413,7 +413,7 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "기후 변화와 우리 생활",
     domain: "과학과 사회",
     curriculum: "2022개정",
-    scenePreset: "thermal",
+    scenePreset: "climate-greenhouse",
     title: "온실기체(이산화탄소) 유무에 따른 페트병 내부 온도 상승",
     subtitle: "공기만 든 병과 이산화탄소를 채운 병에 햇빛(적외선 등)을 비추면 온도는 어떻게 다를까요?",
     achievementStandard: {

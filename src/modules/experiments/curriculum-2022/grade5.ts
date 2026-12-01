@@ -10,7 +10,7 @@ export const GRADE_5_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "지층과 화석",
     domain: "지구와 우주",
     curriculum: "2022개정",
-    scenePreset: "generic",
+    scenePreset: "strata-sieve",
     title: "퇴적물 알갱이 크기에 따른 가라앉는 시간 비교",
     subtitle: "자갈, 모래, 진흙을 물이 담긴 수조에 동시에 넣으면 어떤 순서로 지층이 쌓일까요?",
     achievementStandard: {
@@ -127,7 +127,7 @@ export const GRADE_5_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "우리 몸의 구조와 기능",
     domain: "생명",
     curriculum: "2022개정",
-    scenePreset: "generic",
+    scenePreset: "heart-pulse",
     title: "운동 강도에 따른 1분 동안의 맥박수와 호흡수 변화",
     subtitle: "가만히 있을 때, 걸을 때, 제자리달리기를 할 때 심장 박동(맥박수)은 어떻게 변할까요?",
     achievementStandard: {
@@ -182,7 +182,7 @@ export const GRADE_5_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "혼합물의 분리",
     domain: "물질",
     curriculum: "2022개정",
-    scenePreset: "generic",
+    scenePreset: "mixture-sieve",
     title: "체의 구멍 크기에 따라 분리되는 고체 혼합물의 비율",
     subtitle: "좁쌀, 팥, 검은콩이 섞인 혼합물을 구멍 크기가 다른 체로 걸러내면 어떻게 분리될까요?",
     achievementStandard: {
@@ -240,7 +240,7 @@ export const GRADE_5_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "날씨와 우리 생활",
     domain: "지구와 우주",
     curriculum: "2022개정",
-    scenePreset: "thermal",
+    scenePreset: "weather-breeze",
     title: "가열 시간에 따른 모래(육지)와 물(바다)의 온도 차이",
     subtitle: "낮에 햇빛을 받을 때 육지와 바다의 온도가 다르게 변하면 바람은 어느 쪽으로 불까요?",
     achievementStandard: {
@@ -293,7 +293,7 @@ export const GRADE_5_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "열과 우리 생활",
     domain: "운동과 에너지",
     curriculum: "2022개정",
-    scenePreset: "thermal",
+    scenePreset: "insulation",
     title: "단열재의 두께(겹 수)에 따라 30분 후 유지되는 물 온도",
     subtitle: "보온병이나 집을 지을 때 단열재를 두껍게 사용하면 열의 이동을 얼마나 막을 수 있을까요?",
     achievementStandard: {
@@ -346,7 +346,7 @@ export const GRADE_5_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "자원과 에너지",
     domain: "과학과 사회",
     curriculum: "2022개정",
-    scenePreset: "generic",
+    scenePreset: "solar-tech",
     title: "태양광 패널이 빛을 받는 각도에 따른 발전 전압",
     subtitle: "지속가능한 재생에너지인 태양광 패널은 빛을 어떤 각도로 받을 때 전기를 가장 많이 만들까요?",
     achievementStandard: {

@@ -150,7 +150,7 @@ export default function GenericCurriculum3DModule(
         {/* 우측 4K 3D 실시간 WebGL 뷰포트 */}
         <div className="lg:col-span-7">
           <Lab3DCanvas
-            preset={config.scenePreset ?? "generic"}
+            preset={config.scenePreset ?? "dissolution"}
             xValue={currentX}
             minX={indep.min}
             maxX={indep.max}

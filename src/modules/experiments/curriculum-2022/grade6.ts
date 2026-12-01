@@ -10,7 +10,7 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "산과 염기",
     domain: "물질",
     curriculum: "2022개정",
-    scenePreset: "dissolution",
+    scenePreset: "acid-base",
     title: "산성 용액(식초)에 묽은 수산화 나트륨 용액을 넣은 횟수별 pH 변화",
     subtitle: "산성 용액에 염기성 용액을 조금씩 떨어뜨리면 용액의 성질(pH)은 어떻게 변할까요?",
     achievementStandard: {
@@ -69,7 +69,7 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "물체의 운동",
     domain: "운동과 에너지",
     curriculum: "2022개정",
-    scenePreset: "spring",
+    scenePreset: "ramp-car",
     title: "빗면 높이(경사)에 따른 장난감 자동차의 속력 비교",
     subtitle: "장난감 자동차가 일정한 거리(2m)를 이동할 때 경사를 높이면 속력은 어떻게 변할까요?",
     achievementStandard: {
@@ -128,7 +128,7 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "식물의 구조와 기능",
     domain: "생명",
     curriculum: "2022개정",
-    scenePreset: "ecology",
+    scenePreset: "plant-growth",
     title: "식물 잎의 개수에 따른 증산 작용(물 줄어든 양) 비교",
     subtitle: "식물의 잎을 모두 뗀 줄기와 잎이 많은 줄기는 하루 동안 물이 얼마나 다르게 줄어들까요?",
     achievementStandard: {
@@ -187,7 +187,7 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "지구와 달의 운동",
     domain: "지구와 우주",
     curriculum: "2022개정",
-    scenePreset: "astronomy",
+    scenePreset: "astronomy-earth",
     title: "지구의 자전 각도에 따른 우리나라의 태양 고도 변화",
     subtitle: "지구가 서쪽에서 동쪽으로 하루에 한 바퀴 자전할 때 낮과 밤, 태양 위치는 어떻게 변할까요?",
     achievementStandard: {
@@ -245,7 +245,7 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "계절의 변화",
     domain: "지구와 우주",
     curriculum: "2022개정",
-    scenePreset: "astronomy",
+    scenePreset: "astronomy-seasons",
     title: "태양의 남중 고도에 따른 지표면(모래) 온도 변화",
     subtitle: "여름처럼 태양 고도가 높을 때와 겨울처럼 낮을 때 땅이 데워지는 온도는 어떻게 다를까요?",
     achievementStandard: {
@@ -298,7 +298,7 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "물질의 연소",
     domain: "물질",
     curriculum: "2022개정",
-    scenePreset: "thermal",
+    scenePreset: "candle-combustion",
     title: "집기병의 크기(산소 양)에 따라 촛불이 타는 시간",
     subtitle: "불이 붙은 초를 크기가 다른 집기병으로 덮으면 촛불은 각각 몇 초 동안 탈까요?",
     achievementStandard: {
@@ -416,7 +416,7 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "과학과 나의 진로",
     domain: "과학과 사회",
     curriculum: "2022개정",
-    scenePreset: "generic",
+    scenePreset: "smart-career",
     title: "미래 사회 문제 해결(자동 물 주기·친환경 설계) 효율 테스트",
     subtitle: "내가 설계한 미래 과학 기술 장치는 반복 테스트에서 얼마나 정확하게 작동할까요?",
     achievementStandard: {

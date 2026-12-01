@@ -13,13 +13,34 @@ export type CurriculumDomain =
 
 export type Lab3DScenePreset =
   | "dissolution"
+  | "buoyancy"
+  | "acid-base"
+  | "boiling-thermal"
+  | "insulation"
+  | "balloon-gas"
+  | "candle-combustion"
+  | "syringe-piston"
   | "spring"
   | "optics"
   | "electromagnet"
-  | "thermal"
-  | "astronomy"
-  | "ecology"
-  | "generic";
+  | "bar-magnet"
+  | "ramp-car"
+  | "sound-wave"
+  | "solar-tech"
+  | "astronomy-moon"
+  | "astronomy-earth"
+  | "astronomy-seasons"
+  | "plant-growth"
+  | "strata-sieve"
+  | "mixture-sieve"
+  | "land-erosion"
+  | "weather-breeze"
+  | "climate-greenhouse"
+  | "microbe-mold"
+  | "hand-wash"
+  | "heart-pulse"
+  | "animal-motion"
+  | "smart-career";
 
 export type ExperimentIconName =
   | "Scale"

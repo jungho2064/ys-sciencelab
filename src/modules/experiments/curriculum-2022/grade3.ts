@@ -76,7 +76,7 @@ export const GRADE_3_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "동물의 생활",
     domain: "생명",
     curriculum: "2022개정",
-    scenePreset: "ecology",
+    scenePreset: "animal-motion",
     title: "동물의 이동 수단과 10초 동안 이동한 거리 비교",
     subtitle: "동물의 다리·지느러미·날개 등 생김새와 이동 방식에 따라 빠르기는 어떻게 다를까요?",
     achievementStandard: {
@@ -138,7 +138,7 @@ export const GRADE_3_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "식물의 생활",
     domain: "생명",
     curriculum: "2022개정",
-    scenePreset: "ecology",
+    scenePreset: "plant-growth",
     title: "식물 잎의 넓이에 따른 하루 물 증발량 비교",
     subtitle: "사막 식물(가시 잎)과 물가·들 식물(넓은 잎)은 물이 빠져나가는 양이 어떻게 다를까요?",
     achievementStandard: {
@@ -197,7 +197,7 @@ export const GRADE_3_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "생물의 한살이",
     domain: "생명",
     curriculum: "2022개정",
-    scenePreset: "ecology",
+    scenePreset: "plant-growth",
     title: "온도에 따라 강낭콩이 싹트고 자란 길이",
     subtitle: "강낭콩 씨앗이 싹트고 잘 자라기 위해서는 온도가 어떤 영향을 줄까요?",
     achievementStandard: {
@@ -263,7 +263,7 @@ export const GRADE_3_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "물체와 물질",
     domain: "물질",
     curriculum: "2022개정",
-    scenePreset: "generic",
+    scenePreset: "syringe-piston",
     title: "고체·액체·기체에 가한 힘에 따른 부피 변화",
     subtitle: "주사기에 물(액체)과 공기(기체)를 넣고 피스톤을 누르면 부피는 어떻게 달라질까요?",
     achievementStandard: {
@@ -322,7 +322,7 @@ export const GRADE_3_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "지구의 모습 (지구와 바다)",
     domain: "지구와 우주",
     curriculum: "2022개정",
-    scenePreset: "dissolution",
+    scenePreset: "buoyancy",
     title: "소금물의 진하기(바닷물 vs 민물)에 따라 달걀이 뜨는 높이",
     subtitle: "육지의 민물보다 소금이 녹아 있는 바닷물에서는 물체가 얼마나 더 잘 뜰까요?",
     achievementStandard: {
@@ -381,7 +381,7 @@ export const GRADE_3_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "소리의 성질",
     domain: "운동과 에너지",
     curriculum: "2022개정",
-    scenePreset: "generic",
+    scenePreset: "sound-wave",
     title: "자(고무줄)의 길이에 따른 소리의 높낮이와 떨림",
     subtitle: "책상 밖으로 나온 자의 길이를 다르게 하여 튕기면 소리의 높낮이는 어떻게 달라질까요?",
     achievementStandard: {
@@ -440,7 +440,7 @@ export const GRADE_3_2022_CONFIGS: ExperimentConfig[] = [
     unitName: "감염병과 건강한 생활",
     domain: "과학과 사회",
     curriculum: "2022개정",
-    scenePreset: "ecology",
+    scenePreset: "hand-wash",
     title: "올바른 손 씻기 시간에 따른 손 세균(형광 로션) 잔여율",
     subtitle: "비누로 손을 씻는 시간을 늘리면 손에 남은 세균 모형(형광 로션)은 얼마나 줄어들까요?",
     achievementStandard: {

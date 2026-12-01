@@ -90,9 +90,8 @@ export function ExperimentHeaderAndSafety({
   return (
     <>
       <section
-        className={`relative overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-r ${theme.headerGradient} p-6 text-white shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] sm:p-8`}
+        className={`relative overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-r ${theme.headerGradient} p-6 text-white shadow-xl sm:p-8`}
       >
-        <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-white/15 blur-3xl" />
 
         <div className="relative flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">

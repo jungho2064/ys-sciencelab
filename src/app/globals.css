@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #030712;
+  --background: #060b18;
   --foreground: #f8fafc;
 }
 
@@ -11,12 +11,11 @@
 }
 
 body {
-  background-color: #030712;
+  background-color: #060b18;
   background-image:
-    radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.16), transparent 36%),
-    radial-gradient(circle at 85% 14%, rgba(99, 102, 241, 0.18), transparent 38%),
-    radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.12), transparent 42%),
-    linear-gradient(180deg, #030712 0%, #070d1f 52%, #040814 100%);
+    radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 15%, rgba(99, 102, 241, 0.08), transparent 40%),
+    linear-gradient(180deg, #060b18 0%, #091124 60%, #050914 100%);
   background-attachment: fixed;
   color: #f8fafc;
   font-family:
@@ -32,104 +31,33 @@ body {
   word-break: keep-all;
 }
 
-/* 4K 3D Studio Glassmorphism & Volumetric Hardware Panels */
+/* 깔끔하고 시인성 높은 3D 입체 실험실 패널 (눈부신 빛반사 제거) */
 .studio-panel {
-  background: linear-gradient(
-    160deg,
-    rgba(17, 25, 48, 0.86) 0%,
-    rgba(10, 15, 31, 0.94) 100%
-  );
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow:
-    0 24px 60px -18px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(22px);
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.65);
 }
 
 .studio-card-3d {
-  background: linear-gradient(
-    165deg,
-    rgba(22, 32, 61, 0.88) 0%,
-    rgba(11, 17, 34, 0.95) 100%
-  );
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  box-shadow:
-    0 20px 45px -15px rgba(0, 0, 0, 0.75),
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(20px);
+  background: rgba(17, 25, 46, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.6);
   transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .studio-card-3d:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    0 28px 60px -14px rgba(0, 0, 0, 0.85),
-    0 0 32px -8px rgba(56, 189, 248, 0.28),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.75);
 }
 
 .studio-subpanel {
-  background: rgba(8, 13, 27, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.15);
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
-}
-
-.studio-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 36px 36px;
+  background: rgba(9, 14, 28, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.18);
 }
 
 .telemetry-num {
   font-variant-numeric: tabular-nums;
-}
-
-@keyframes steamRise {
-  0% {
-    transform: translateY(10px) scaleX(0.95);
-    opacity: 0;
-  }
-  25% {
-    opacity: var(--steam-opacity, 0.7);
-  }
-  75% {
-    opacity: var(--steam-opacity, 0.7);
-  }
-  100% {
-    transform: translateY(-34px) scaleX(1.08);
-    opacity: 0;
-  }
-}
-
-@keyframes dissolveShimmer {
-  0% {
-    transform: translateY(-16px) scale(1);
-    opacity: 0.9;
-  }
-  65% {
-    transform: translateY(8px) scale(0.6);
-    opacity: 0.45;
-  }
-  100% {
-    transform: translateY(18px) scale(0.15);
-    opacity: 0;
-  }
-}
-
-.animate-steam-rise {
-  animation-name: steamRise;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-.animate-dissolve-shimmer {
-  animation-name: dissolveShimmer;
-  animation-duration: 1.8s;
-  animation-timing-function: ease-out;
-  animation-iteration-count: infinite;
 }
