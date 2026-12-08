@@ -1,7 +1,7 @@
 import type { ExperimentConfig } from "../types";
 
 export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
-  // 6학년 1학기 (1~4단원)
+  // 6학년 1학기 (1~4단원: [6과09] ~ [6과12])
   {
     id: "g6-1-acid-base",
     grade: 6,
@@ -11,55 +11,64 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     domain: "물질",
     curriculum: "2022개정",
     scenePreset: "acid-base",
-    title: "산성 용액(식초)에 묽은 수산화 나트륨 용액을 넣은 횟수별 pH 변화",
-    subtitle: "산성 용액에 염기성 용액을 조금씩 떨어뜨리면 용액의 성질(pH)은 어떻게 변할까요?",
+    title: "6가지 일상 용액의 지시약 색 변화와 산성·염기성 분류",
+    subtitle:
+      "레몬즙, 식초, 탄산수, 빨랫비누 물, 유리 세정제, 석회수에 지시약을 떨어뜨리면 색깔이 어떻게 달라질까요?",
     achievementStandard: {
-      code: "[6과09-02]",
+      code: "[6과09-01]",
       relatedCodes: ["[6과09-01]", "[6과09-02]", "[6과09-03]"],
       description:
-        "지시약을 이용해 용액을 산성과 염기성으로 분류하고, 산성과 염기성 용액을 섞었을 때의 성질 변화를 탐구할 수 있다.",
+        "여러 가지 용액에 지시약을 넣었을 때의 변화를 관찰하여 용액을 산성 용액과 염기성 용액으로 분류할 수 있다.",
     },
     independentVariables: [
       {
-        id: "base-drops",
-        name: "넣은 염기성 용액(방울 수)",
-        unit: "방울",
-        presetValues: [0, 5, 10, 15, 20],
-        min: 0,
-        max: 20,
-        step: 5,
-        description: "식초 10mL에 염기성 용액을 5방울씩 떨어뜨리며 pH(산성도)를 재요.",
+        id: "solution-index",
+        name: "시험관 용액 번호 (1:레몬즙 2:식초 3:탄산수 4:빨랫비누물 5:유리세정제 6:석회수)",
+        unit: "번",
+        presetValues: [1, 2, 3, 4, 5, 6],
+        min: 1,
+        max: 6,
+        step: 1,
+        description:
+          "초등 실험용 안전 용액 6가지에 리트머스 종이·페놀프탈레인·붉은 양배추 지시약을 차례로 떨어뜨려 색 변화를 비교해요.",
       },
     ],
     controlledVariables: [
       {
-        id: "acid-volume",
-        name: "처음 산성 용액의 양",
-        fixedValue: "비커에 식초 10mL 고정",
-        checkLabel: "처음 식초의 양을 눈금실린더로 10mL 정확히 넣었나요?",
+        id: "solution-volume",
+        name: "시험관 속 용액의 양",
+        fixedValue: "각 시험관에 10mL씩 동일하게 담기",
+        checkLabel: "6개 시험관에 담긴 용액의 양이 모두 10mL로 일정한가요?",
       },
       {
         id: "indicator-drops",
-        name: "지시약(양배추/BTB) 방울 수",
-        fixedValue: "5방울로 동일",
-        checkLabel: "지시약의 양과 점적병을 똑같이 사용했나요?",
+        name: "떨어뜨리는 지시약의 양",
+        fixedValue: "스포이트로 3방울씩 동일하게 점적",
+        checkLabel: "모든 시험관에 같은 스포이트로 똑같은 양의 지시약을 넣었나요?",
+      },
+      {
+        id: "clean-dropper",
+        name: "스포이트 오염 방지",
+        fixedValue: "지시약 전용 스포이트 구분 사용",
+        checkLabel: "용액끼리 섞이지 않도록 스포이트 끝이 시험관에 닿지 않게 했나요?",
       },
     ],
     dependentVariable: {
-      name: "용액의 pH 수치 (7=중성)",
-      unit: "pH",
-      chartType: "line",
+      name: "붉은 양배추 지시약 색 변화 단계 (1~3:붉은 계열 산성 / 4~6:푸른·초록 계열 염기성)",
+      unit: "단계",
+      chartType: "bar",
     },
     safetyNotes: [
-      "보안경과 실험 장갑을 착용하고, 용액이 손이나 피부에 묻으면 즉시 흐르는 물로 씻어요.",
+      "여러 가지 용액을 다룰 때는 보안경과 실험용 장갑을 착용하고 절대 맛보지 않아요.",
+      "유리 세정제나 석회수가 손에 묻었을 때는 즉시 흐르는 물로 깨끗이 씻어요.",
     ],
     inquiryTip:
-      "산성(pH 3)에서 출발해 몇 방울을 넣었을 때 중성(pH 7)을 지나 염기성(pH 10 이상)으로 바뀌는지 관찰해 보세요!",
+      "초등학교 실험에서는 위험한 강염기를 쓰지 않아 붉은 양배추 지시약이 노란색 대신 푸른색·청록색·초록색 계열(4~6단계)로 변해요! 붉은 계열(1~3단계) 산성과 비교해 분류해 보세요.",
     sampleConclusion:
-      "0방울(pH 3.0 산성)에서 10방울을 넣었을 때 pH 7.0 중성이 되었고, 20방울에서는 pH 10.6 염기성으로 성질이 변했습니다.",
+      "레몬즙(1단계 진한 붉음), 식초(2단계 붉은 분홍), 탄산수(3단계 자주·분홍)는 산성 용액이고, 빨랫비누 물(4단계 푸른색), 유리 세정제(5단계 청록색), 석회수(6단계 초록색)는 염기성 용액으로 분류되었습니다.",
     themeColor: "violet",
     iconName: "FlaskConical",
-    simulateValue: (x) => Number((3.0 + x * 0.38).toFixed(1)),
+    simulateValue: (x) => Math.min(6, Math.max(1, Math.round(x))),
   },
   {
     id: "g6-1-motion",
@@ -70,8 +79,9 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     domain: "운동과 에너지",
     curriculum: "2022개정",
     scenePreset: "ramp-car",
-    title: "빗면 높이(경사)에 따른 장난감 자동차의 속력 비교",
-    subtitle: "장난감 자동차가 일정한 거리(2m)를 이동할 때 경사를 높이면 속력은 어떻게 변할까요?",
+    title: "경사면 각도·질량에 따른 수레의 이동 거리와 구간 속력 측정",
+    subtitle:
+      "경사면 레일의 각도를 높이면 수레가 2m 트랙을 통과하는 시간과 속력은 어떻게 변할까요?",
     achievementStandard: {
       code: "[6과10-02]",
       relatedCodes: ["[6과10-01]", "[6과10-02]", "[6과10-03]"],
@@ -80,45 +90,61 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     },
     independentVariables: [
       {
-        id: "ramp-height",
-        name: "빗면 출발점 높이",
-        unit: "cm",
-        presetValues: [10, 20, 30, 40],
-        min: 10,
-        max: 40,
-        step: 10,
-        description: "책상 위 출발점 높이를 10cm부터 40cm까지 높이며 2m 구간 속력을 계산해요.",
+        id: "ramp-angle",
+        name: "빗면 레일 각도 (교실 책상 기준)",
+        unit: "°",
+        presetValues: [5, 10, 15, 20],
+        min: 5,
+        max: 25,
+        step: 5,
+        description:
+          "교실 책상 위 빗면 각도를 5°부터 20°까지 완만하게 조절하며 2.0m 구간의 도달 시간과 속력을 측정해요.",
       },
     ],
     controlledVariables: [
       {
         id: "track-distance",
-        name: "측정 구간 이동 거리",
-        fixedValue: "2m (200cm) 트랙으로 고정",
-        checkLabel: "출발선부터 도착선까지의 이동 거리를 2m로 고정했나요?",
+        name: "전체 측정 이동 거리",
+        fixedValue: "2.0m (0.5m 간격 4구간 표시선)",
+        checkLabel: "출발선부터 도착선까지의 측정 구간을 2.0m로 고정했나요?",
       },
       {
-        id: "same-car",
-        name: "자동차의 종류와 출발 방법",
-        fixedValue: "같은 모형 자동차, 밀지 않고 가만히 놓기",
-        checkLabel: "손으로 밀지 않고 출발선에서 가만히 놓았나요?",
+        id: "release-method",
+        name: "수레 출발 방법",
+        fixedValue: "손으로 밀지 않고 출발선에서 가만히 놓기",
+        checkLabel: "수레를 밀지 않고 같은 출발선에서 정지 상태로 놓았나요?",
+      },
+      {
+        id: "rail-surface",
+        name: "레일 표면 상태",
+        fixedValue: "같은 알루미늄 직선 레일 사용",
+        checkLabel: "실험하는 동안 같은 레일과 같은 수레 바퀴 상태를 유지했나요?",
       },
     ],
     dependentVariable: {
-      name: "자동차의 평균 속력",
+      name: "수레의 평균 속력",
       unit: "m/s",
       chartType: "line",
     },
     safetyNotes: [
-      "도착 지점에 부드러운 쿠션이나 상자를 두어 자동차가 부딪혀 파손되지 않게 해요.",
+      "경사각이 클수록 수레의 속력이 빨라지므로 레일 끝에 충격 흡수 멈춤 장치를 꼭 놓아요.",
     ],
     inquiryTip:
-      "속력 = 이동 거리 ÷ 걸린 시간 공식을 이용해 높이가 높아질수록 속력이 어떻게 변하는지 계산해 보세요!",
+      "속력 = 이동 거리(2.0m) ÷ 걸린 시간(초)입니다. 경사각이 5°에서 20°로 커질수록 구간 통과 시간과 평균 속력이 어떻게 변하는지 확인해 보세요!",
     sampleConclusion:
-      "출발점 높이가 10cm일 때는 0.8m/s였지만, 40cm로 높이자 2.4m/s로 걸린 시간이 짧아지고 속력이 3배 빨라졌습니다.",
+      "경사각이 5°일 때 평균 속력은 0.72m/s였지만 20°로 높이자 1.54m/s로 빨라져, 빗면이 가파를수록 걸린 시간이 짧아지고 속력이 커졌습니다.",
     themeColor: "violet",
     iconName: "Zap",
-    simulateValue: (x) => Number((0.25 + x * 0.054).toFixed(1)),
+    simulateValue: (x) => {
+      const rad = (Math.min(Math.max(x, 5), 25) * Math.PI) / 180;
+      const g = 9.8;
+      const effAcc = Math.max(0.42, g * (Math.sin(rad) - 0.04 * Math.cos(rad)));
+      const rampDist = 1.0;
+      const exitV = Math.sqrt(2 * effAcc * rampDist);
+      const tRamp = (2 * rampDist) / exitV;
+      const tFlat = 1.0 / Math.max(exitV * 0.94, 0.3);
+      return Number((2.0 / (tRamp + tFlat)).toFixed(2));
+    },
   },
   {
     id: "g6-1-plant-structure",
@@ -129,55 +155,57 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     domain: "생명",
     curriculum: "2022개정",
     scenePreset: "plant-growth",
-    title: "식물 잎의 개수에 따른 증산 작용(물 줄어든 양) 비교",
-    subtitle: "식물의 잎을 모두 뗀 줄기와 잎이 많은 줄기는 하루 동안 물이 얼마나 다르게 줄어들까요?",
+    title: "빛의 세기에 따른 식물의 물관 이동·증산 작용 및 광합성 기포 발생",
+    subtitle:
+      "뿌리에서 흡수한 물은 줄기 물관을 지나 잎에서 어떻게 증산되고, 빛의 세기에 따라 광합성 기포는 얼마나 달라질까요?",
     achievementStandard: {
       code: "[6과11-02]",
       relatedCodes: ["[6과11-01]", "[6과11-02]", "[6과11-03]"],
       description:
-        "세포를 관찰하고, 뿌리·줄기·잎·꽃·열매 등 식물 각 기관의 구조와 기능을 실험으로 설명할 수 있다.",
+        "식물의 뿌리·줄기·잎·꽃의 구조를 관찰하고, 물의 이동·증산 작용·광합성 기능을 실험으로 설명할 수 있다.",
     },
     independentVariables: [
       {
-        id: "leaf-count",
-        name: "줄기에 달린 잎의 개수",
-        unit: "장",
-        presetValues: [0, 4, 8, 12],
+        id: "light-intensity",
+        name: "빛의 세기",
+        unit: "%",
+        presetValues: [0, 25, 50, 75, 100],
         min: 0,
-        max: 12,
-        step: 4,
-        description: "잎을 0장부터 12장까지 다르게 남긴 줄기를 물이 담긴 눈금실린더에 꽂아요.",
+        max: 100,
+        step: 25,
+        description:
+          "어두운 상태(0%)부터 강한 햇빛(100%)까지 빛의 세기를 다르게 하며 1분간 발생하는 산소 기포 수를 세어요.",
       },
     ],
     controlledVariables: [
       {
-        id: "oil-seal",
-        name: "수면 위 식용유 막",
-        fixedValue: "자연 증발 방지를 위해 식용유 3방울",
-        checkLabel: "물이 공기 중으로 그냥 증발하지 않도록 수면에 식용유를 떨어뜨렸나요?",
+        id: "co2-level",
+        name: "물속 이산화탄소 조건",
+        fixedValue: "보통(일반 맑은 물 기준)",
+        checkLabel: "빛의 세기를 비교할 때 같은 물(이산화탄소 조건)을 유지했나요?",
       },
       {
-        id: "same-light",
-        name: "빛과 바람 조건",
-        fixedValue: "같은 창가에서 6시간 관찰",
-        checkLabel: "모두 같은 장소에 나란히 두고 6시간 뒤 눈금을 읽었나요?",
+        id: "water-temp",
+        name: "물의 온도와 식물 크기",
+        fixedValue: "실온(약 22°C) 물, 잎 크기가 비슷한 검정말",
+        checkLabel: "물의 온도와 물풀의 크기를 동일하게 맞추었나요?",
       },
     ],
     dependentVariable: {
-      name: "잎을 통해 빠져나간 물의 양",
-      unit: "mL",
-      chartType: "bar",
+      name: "1분간 광합성 기포 수",
+      unit: "개",
+      chartType: "line",
     },
     safetyNotes: [
-      "가위로 식물 줄기를 다듬을 때 손가락이 다치지 않도록 조심해요.",
+      "줄기 단면을 자를 때 가위나 칼에 베이지 않도록 주의하고, 식용 색소가 옷에 묻지 않게 해요.",
     ],
     inquiryTip:
-      "잎이 없는(0장) 줄기에서는 물이 거의 줄지 않는 이유를 잎의 '기공'과 연결해 생각해 보세요!",
+      "빛의 세기가 0%일 때와 100%일 때 잎의 기공 증산량과 물풀(검정말)에서 올라오는 산소 기포 수가 어떻게 달라지는지 비교해 보세요!",
     sampleConclusion:
-      "잎이 0장일 때는 1mL만 줄었지만, 잎이 12장일 때는 25mL가 줄어들어 물이 주로 잎을 통해 증산 작용으로 빠져나감을 확인했습니다.",
+      "빛이 0%일 때는 기포가 0개였지만, 빛의 세기를 25%(4개)→50%(8개)→100%(16개)로 높일수록 광합성이 활발해져 기포 수가 늘었습니다.",
     themeColor: "violet",
     iconName: "Leaf",
-    simulateValue: (x) => Math.round(1 + x * 2.0),
+    simulateValue: (x) => Math.round(x * 0.16),
   },
   {
     id: "g6-1-earth-motion",
@@ -188,55 +216,61 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     domain: "지구와 우주",
     curriculum: "2022개정",
     scenePreset: "astronomy-earth",
-    title: "지구의 자전 각도에 따른 우리나라의 태양 고도 변화",
-    subtitle: "지구가 서쪽에서 동쪽으로 하루에 한 바퀴 자전할 때 낮과 밤, 태양 위치는 어떻게 변할까요?",
+    title: "지구 자전·공전과 음력 날짜에 따른 달의 위상 및 별자리 변화",
+    subtitle:
+      "지구의 자전(낮과 밤), 공전(계절별 별자리), 달의 공전(달의 위상)은 어떤 규칙으로 움직일까요?",
     achievementStandard: {
       code: "[6과12-02]",
       relatedCodes: ["[6과12-01]", "[6과12-02]", "[6과12-03]"],
       description:
-        "하루 동안 태양과 별의 위치 변화와 지구의 자전, 계절별 별자리와 지구의 공전을 설명할 수 있다.",
+        "지구의 자전으로 낮과 밤이 생기고, 지구의 공전으로 계절별 별자리가 달라지며, 달의 공전으로 위상이 변함을 설명할 수 있다.",
     },
     independentVariables: [
       {
-        id: "earth-hour",
-        name: "시각 (지구 자전 위치)",
-        unit: "시",
-        presetValues: [6, 9, 12, 15, 18],
-        min: 6,
-        max: 18,
-        step: 3,
-        description: "아침 6시부터 정오 12시, 저녁 18시까지 지구를 자전시키며 고도를 측정해요.",
+        id: "lunar-day",
+        name: "음력 날짜 (달의 공전 위치)",
+        unit: "일",
+        presetValues: [1, 8, 15, 22, 29],
+        min: 1,
+        max: 29,
+        step: 1,
+        description:
+          "음력 1일(삭)→8일(상현달)→15일(보름달)→22일(하현달)→29일(그믐) 순으로 달의 밝은 면적 비율을 관측해요.",
       },
     ],
     controlledVariables: [
       {
-        id: "observer-pin",
-        name: "지구본 위 관측 위치",
-        fixedValue: "우리나라(북위 37°) 고정 위치",
-        checkLabel: "지구본의 우리나라 위치에 관측 인형을 단단히 고정했나요?",
+        id: "earth-observer",
+        name: "지구 관측 위치 기준",
+        fixedValue: "우리나라(북반구 중위도) 기준 관측",
+        checkLabel: "지구본 위 같은 관측 위치에서 달의 위상과 별자리를 확인했나요?",
+      },
+      {
+        id: "orbit-direction",
+        name: "자전·공전 방향",
+        fixedValue: "서쪽에서 동쪽(북극 위에서 볼 때 반시계 방향)",
+        checkLabel: "지구의 자전과 공전 방향을 모두 서→동(반시계)으로 맞추었나요?",
       },
     ],
     dependentVariable: {
-      name: "태양 고도",
-      unit: "°",
+      name: "지구에서 보이는 달의 밝은 비율",
+      unit: "%",
       chartType: "line",
     },
     safetyNotes: [
-      "어두운 교실에서 전등(태양 모형)을 사용할 때 발에 걸리지 않게 주의해요.",
+      "어두운 교실에서 전등(태양 모형)을 사용할 때 전선에 걸리지 않도록 이동에 주의해요.",
     ],
     inquiryTip:
-      "태양은 정지해 있고 지구가 서에서 동으로 자전하기 때문에 태양이 동쪽에서 서쪽으로 움직이는 것처럼 보입니다!",
+      "음력 15일(보름달)에 태양-지구-달이 어떤 순서로 일직선에 놓이는지, 그리고 계절별로 한밤중 남쪽 하늘 별자리가 왜 바뀌는지 함께 확인해 보세요!",
     sampleConclusion:
-      "아침 6시(5°)에서 낮 12시(62°)에 태양이 가장 높이 떠올랐다가 저녁 18시(4°)에 다시 지며 낮과 밤이 반복됩니다.",
+      "달이 지구 주위를 서에서 동으로 공전하면서 음력 1일(0%)→8일(50% 상현달)→15일(100% 보름달)→22일(50% 하현달)로 위상이 주기적으로 변합니다.",
     themeColor: "violet",
     iconName: "Globe",
-    simulateValue: (x) => {
-      const dist = Math.abs(12.5 - x);
-      return Math.max(0, Math.round(64 - dist * 9.5));
-    },
+    simulateValue: (x) =>
+      Math.round(((1 - Math.cos(((x - 1) / 29) * Math.PI * 2)) / 2) * 100),
   },
 
-  // 6학년 2학기 (1~4단원)
+  // 6학년 2학기 (1~4단원: [6과13] ~ [6과16])
   {
     id: "g6-2-seasons",
     grade: 6,
@@ -246,49 +280,58 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     domain: "지구와 우주",
     curriculum: "2022개정",
     scenePreset: "astronomy-seasons",
-    title: "태양의 남중 고도에 따른 지표면(모래) 온도 변화",
-    subtitle: "여름처럼 태양 고도가 높을 때와 겨울처럼 낮을 때 땅이 데워지는 온도는 어떻게 다를까요?",
+    title: "23.5° 지구 자전축과 태양 남중 고도에 따른 단위 면적당 태양 에너지·그림자 길이",
+    subtitle:
+      "태양의 남중 고도가 높아질수록 지표면 단위 면적에 도달하는 태양 에너지와 막대 그림자 길이는 어떻게 변할까요?",
     achievementStandard: {
       code: "[6과13-02]",
       relatedCodes: ["[6과13-01]", "[6과13-02]", "[6과13-03]"],
       description:
-        "계절에 따른 태양의 남중 고도와 낮의 길이, 기온 사이의 관계를 자료와 모형으로 설명할 수 있다.",
+        "계절에 따른 태양의 남중 고도, 그림자 길이, 지표면이 받는 태양 에너지의 관계를 자전축 기울기와 연결해 설명할 수 있다.",
     },
     independentVariables: [
       {
         id: "solar-altitude",
-        name: "전등(태양)의 남중 고도 각도",
+        name: "태양의 남중 고도",
         unit: "°",
-        presetValues: [30, 50, 70, 80],
-        min: 30,
+        presetValues: [30, 45, 60, 76],
+        min: 25,
         max: 80,
-        step: 10,
-        description: "겨울 남중 고도(30°)부터 여름 남중 고도(76~80°)까지 전등 각도를 높여요.",
+        step: 1,
+        description:
+          "겨울(30°), 봄·가을(53°), 여름(76°)의 태양 남중 고도에 따른 단위 면적당 상대 태양 에너지(%)를 측정해요.",
       },
     ],
     controlledVariables: [
       {
-        id: "heat-duration",
-        name: "전등을 비춘 시간과 거리",
-        fixedValue: "20cm 거리에서 5분 동안 비추기",
-        checkLabel: "각도만 바꾸고 거리(20cm)와 시간(5분)은 똑같이 지켰나요?",
+        id: "parallel-rays",
+        name: "태양광 평행 광선 세기",
+        fixedValue: "동일한 밝기의 평행 광선 다발 100% 유지",
+        checkLabel: "태양광의 처음 세기를 일정하게 유지하고 고도(각도)만 바꾸었나요?",
+      },
+      {
+        id: "stick-height",
+        name: "그림자 측정 막대 길이",
+        fixedValue: "수직 10cm 막대 고정",
+        checkLabel: "그림자 길이를 잴 때 같은 길이(10cm)의 막대를 수직으로 세웠나요?",
       },
     ],
     dependentVariable: {
-      name: "5분 후 모래 온도 상승량",
-      unit: "°C",
+      name: "단위 면적당 태양 에너지",
+      unit: "%",
       chartType: "line",
     },
     safetyNotes: [
-      "뜨거워진 전등을 잡을 때는 전원을 끄고 면장갑을 낀 뒤 각도를 조절해요.",
+      "실제 야외에서 태양 고도를 측정할 때는 절대로 맨눈이나 기구로 태양을 직접 바라보지 않아요.",
     ],
     inquiryTip:
-      "태양 고도가 높을수록 같은 넓이의 땅에 모이는 태양 에너지의 양이 어떻게 달라지는지 확인해 보세요!",
+      "고도가 30°(겨울)일 때는 빛이 비스듬히 넓게 퍼져 단위 면적당 에너지가 50%로 줄어들고, 76°(여름)일 때는 좁은 면적에 97%가 집중됩니다!",
     sampleConclusion:
-      "태양 고도가 30°(겨울)일 때는 모래 온도가 2.8°C 올랐지만, 80°(여름)일 때는 6.5°C 올라 고도가 높을수록 기온이 높아집니다.",
+      "태양 남중 고도가 30°(겨울)일 때는 단위 면적당 에너지가 50%·그림자가 17.3cm였지만, 76°(여름)일 때는 에너지가 97%로 높아지고 그림자는 2.5cm로 짧아졌습니다.",
     themeColor: "violet",
     iconName: "Sun",
-    simulateValue: (x) => Number((0.6 + x * 0.074).toFixed(1)),
+    simulateValue: (x) =>
+      Math.round(Math.sin((Math.min(Math.max(x, 15), 90) * Math.PI) / 180) * 100),
   },
   {
     id: "g6-2-combustion",
@@ -299,49 +342,57 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     domain: "물질",
     curriculum: "2022개정",
     scenePreset: "candle-combustion",
-    title: "집기병의 크기(산소 양)에 따라 촛불이 타는 시간",
-    subtitle: "불이 붙은 초를 크기가 다른 집기병으로 덮으면 촛불은 각각 몇 초 동안 탈까요?",
+    title: "집기병 크기(산소량)에 따른 촛불 연소 시간과 연소 생성물(물·이산화탄소) 확인",
+    subtitle:
+      "크기가 다른 집기병으로 촛불을 덮으면 불꽃이 꺼지는 시간과 집기병 안쪽 물방울·석회수 변화는 어떻게 나타날까요?",
     achievementStandard: {
       code: "[6과14-02]",
       relatedCodes: ["[6과14-01]", "[6과14-02]", "[6과14-03]", "[6과14-04]"],
       description:
-        "물질이 연소할 때 나타나는 현상을 관찰하고 연소의 조건과 연소 전후 물질 변화를 설명할 수 있다.",
+        "물질이 연소할 때의 조건(산소·탈 물질·발화점)과 연소 후 생기는 물질(물·이산화탄소)을 실험으로 설명할 수 있다.",
     },
     independentVariables: [
       {
         id: "jar-volume",
-        name: "집기병의 부피",
+        name: "집기병의 크기 (공기 부피)",
         unit: "mL",
         presetValues: [250, 500, 750, 1000],
         min: 250,
         max: 1000,
         step: 250,
-        description: "250mL 작은 병부터 1000mL 큰 병까지 순서대로 덮어 시간을 재요.",
+        description:
+          "250mL부터 1000mL까지 집기병 크기를 다르게 덮어 촛불이 유지되는 시간을 측정해요.",
       },
     ],
     controlledVariables: [
       {
         id: "same-candle",
-        name: "양초 크기와 바닥 밀봉",
-        fixedValue: "같은 티라이트 초 1개, 점토판에 밀착",
-        checkLabel: "집기병 아래 틈새로 바깥 공기가 들어오지 않게 밀착했나요?",
+        name: "양초의 크기와 심지 길이",
+        fixedValue: "동일한 티라이트 초 1개 사용",
+        checkLabel: "모든 실험에서 같은 크기와 심지 길이의 양초를 사용했나요?",
+      },
+      {
+        id: "seal-bottom",
+        name: "집기병 아래 밀봉 상태",
+        fixedValue: "외부 공기가 들어오지 않게 바닥판에 밀착",
+        checkLabel: "밀폐 조건 실험 시 집기병 아래 틈으로 공기가 새지 않게 닫았나요?",
       },
     ],
     dependentVariable: {
-      name: "촛불이 꺼질 때까지 걸린 시간",
+      name: "촛불이 꺼질 때까지의 연소 시간",
       unit: "초",
       chartType: "line",
     },
     safetyNotes: [
-      "불을 사용할 때는 반드시 젖은 걸레와 보안경을 준비하고 머리카락과 옷소매가 닿지 않게 주의해요.",
+      "불을 다룰 때는 보안경과 젖은 걸레를 준비하고, 연소 직후 뜨거워진 유리 집기병을 맨손으로 잡지 않아요.",
     ],
     inquiryTip:
-      "집기병의 크기가 2배(250mL→500mL→1000mL)가 되면 안에 들어 있는 '산소'의 양도 어떻게 변할지 생각해 보세요!",
+      "촛불이 꺼진 뒤 집기병 안쪽에 맺힌 물방울(물)과 뿌옇게 흐려진 석회수(이산화탄소)가 무엇을 뜻하는지도 함께 기록해 보세요!",
     sampleConclusion:
-      "250mL 병에서는 6초 만에 꺼졌지만, 500mL(12초), 1000mL(25초)로 집기병이 클수록 산소가 많아 촛불이 더 오래 탔습니다.",
+      "집기병이 250mL(6초)→500mL(12초)→750mL(18초)→1000mL(24초)로 커질수록 산소가 많아 촛불이 오래 탔으며, 연소 후 물방울과 이산화탄소(석회수 흐려짐)가 생겼습니다.",
     themeColor: "violet",
     iconName: "Flame",
-    simulateValue: (x) => Math.round(x * 0.025),
+    simulateValue: (x) => Math.round(x * 0.024),
   },
   {
     id: "g6-2-electricity",
@@ -352,61 +403,58 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     domain: "운동과 에너지",
     curriculum: "2022개정",
     scenePreset: "electromagnet",
-    title: "전지 직렬연결 개수에 따른 전자석의 세기",
-    subtitle: "직렬로 연결한 전지의 수를 늘리면 전자석에 클립이 몇 개나 붙을까요?",
+    title: "전지 직렬·병렬연결 개수에 따른 전구 밝기·전동기 속도·전자석 세기",
+    subtitle:
+      "전지를 직렬 또는 병렬로 연결할 때 전류의 흐름과 전구 밝기·전동기 회전·전자석에 붙는 클립 수는 어떻게 달라질까요?",
     achievementStandard: {
-      code: "[6과15-03]",
+      code: "[6과15-02]",
       relatedCodes: ["[6과15-01]", "[6과15-02]", "[6과15-03]", "[6과15-04]"],
       description:
-        "전지 연결 방식에 따른 회로의 특징을 비교하고, 전자석을 만들어 성질과 쓰임새를 탐구할 수 있다.",
+        "전지의 직렬·병렬연결 특징을 비교하고, 전구·전동기·전자석의 세기에 영향을 주는 요인을 탐구할 수 있다.",
     },
     independentVariables: [
       {
         id: "battery-count",
-        name: "직렬 연결한 전지의 수",
+        name: "연결한 전지(1.5V)의 개수 (초등 안전 실험 1~3개)",
         unit: "개",
-        presetValues: [1, 2, 3, 4],
+        presetValues: [1, 2, 3],
         min: 1,
-        max: 4,
+        max: 3,
         step: 1,
-        description: "1.5V 건전지를 1개부터 4개까지 직렬로 연결하며 비교해요.",
+        description:
+          "전지를 1개에서 3개까지 직렬 또는 병렬로 연결해 전자석에 붙는 클립 수(및 전구 밝기·전동기 회전)를 비교해요.",
       },
     ],
     controlledVariables: [
       {
         id: "coil-turns",
-        name: "에나멜선 감은 수",
-        fixedValue: "쇠못에 80회 감기로 고정",
-        checkLabel: "에나멜선을 감은 횟수(80회)를 바꾸지 않고 똑같은 전자석을 썼나요?",
+        name: "에나멜선 감은 수와 부하 종류",
+        fixedValue: "코일 80회 감기 · 동일 전구/전동기 사용",
+        checkLabel: "에나멜선 감은 수와 사용하는 부품(전구/전동기/전자석)을 같게 유지했나요?",
       },
       {
-        id: "iron-nail",
-        name: "쇠못의 크기와 종류",
-        fixedValue: "같은 길이의 둥근 머리 쇠못",
-        checkLabel: "같은 크기와 재질의 쇠못 전자석으로 실험했나요?",
-      },
-      {
-        id: "clip-size",
-        name: "클립 크기와 접촉 위치",
-        fixedValue: "작은 철 클립, 쇠못 끝부분만 접촉",
-        checkLabel: "모두 같은 크기의 클립을 사용하고 쇠못 머리 끝에만 댔나요?",
+        id: "battery-voltage",
+        name: "전지 1개의 종류",
+        fixedValue: "새 1.5V 건전지 사용",
+        checkLabel: "모두 같은 새 1.5V 건전지를 사용했나요?",
       },
     ],
     dependentVariable: {
-      name: "붙은 클립의 수",
+      name: "전자석에 붙은 클립 수 (직렬 기준)",
       unit: "개",
       chartType: "bar",
     },
     safetyNotes: [
-      "스위치를 오래 누르면 전선과 전지가 뜨거워지므로 측정할 때만 잠깐씩 눌러요.",
+      "전지를 4개 이상 직렬로 연결하면 꼬마전구가 끊어지거나 에나멜선이 과열될 수 있어 최대 3개까지만 안전하게 실험해요.",
+      "스위치를 오래 닫아 두면 전지와 에나멜선이 뜨거워지므로 측정이 끝나면 즉시 스위치를 OFF 해요.",
     ],
     inquiryTip:
-      "직렬로 연결한 전지 개수가 늘어날수록 전자석에 붙는 클립 수가 몇 개씩 증가하는지 비교해 보세요!",
+      "직렬연결에서는 전지 수가 늘수록 전구가 더 밝아지고 전자석에 클립이 많이 붙지만, 병렬연결에서는 전지 1개일 때와 세기가 비슷하고 더 오래 쓸 수 있어요!",
     sampleConclusion:
-      "전지를 1개(6개)에서 4개(24개)까지 직렬로 늘려 연결할수록 전류가 세져서 전자석의 세기가 강해졌습니다.",
+      "전지를 직렬로 1개(5개)→2개(10개)→3개(15개) 연결할수록 전구가 밝아지고 클립이 많이 붙었지만, 병렬연결에서는 1개일 때와 세기가 같았습니다.",
     themeColor: "violet",
     iconName: "Magnet",
-    simulateValue: (x) => Math.round(x * 6),
+    simulateValue: (x) => Math.round(x * 5),
   },
   {
     id: "g6-2-career",
@@ -417,48 +465,61 @@ export const GRADE_6_2022_CONFIGS: ExperimentConfig[] = [
     domain: "과학과 사회",
     curriculum: "2022개정",
     scenePreset: "smart-career",
-    title: "미래 사회 문제 해결(자동 물 주기·친환경 설계) 효율 테스트",
-    subtitle: "내가 설계한 미래 과학 기술 장치는 반복 테스트에서 얼마나 정확하게 작동할까요?",
+    title: "미래 친환경 스마트 에너지 하우스 신재생 발전(태양광·풍력·수소) 효율 설계",
+    subtitle:
+      "태양광 패널 각도, 풍속, 수소 연료전지 출력을 조절해 우리 미래 과학실의 친환경 발전량을 최적화해 볼까요?",
     achievementStandard: {
       code: "[6과16-01]",
       relatedCodes: ["[6과16-01]", "[6과16-02]"],
       description:
-        "미래 사회에 일어날 수 있는 문제를 조사하고, 문제를 해결하는 데 과학이 기여할 수 있는 방법과 관련 진로를 탐색할 수 있다.",
+        "미래 사회의 에너지·환경 문제를 조사하고, 신재생 에너지 과학 기술로 해결하는 방법을 설계하며 관련 진로를 탐색할 수 있다.",
     },
     independentVariables: [
       {
-        id: "prototype-version",
-        name: "장치 개선(프로토타입) 단계",
-        unit: "차",
-        presetValues: [1, 2, 3, 4],
-        min: 1,
-        max: 4,
-        step: 1,
-        description: "1차 설계부터 4차 개선까지 문제점을 보완하며 성능 점수를 측정해요.",
+        id: "solar-panel-tilt",
+        name: "지붕 태양광 패널 수광 각도",
+        unit: "°",
+        presetValues: [15, 30, 60, 90],
+        min: 15,
+        max: 90,
+        step: 15,
+        description:
+          "미래 친환경 하우스의 태양광 각도(15°~90°)와 풍력·수소 연료전지 출력을 조절해 총 발전 효율을 측정해요.",
       },
     ],
     controlledVariables: [
       {
-        id: "eval-criteria",
-        name: "성능 평가 기준표",
-        fixedValue: "정확도·안전성·친환경 100점 척도",
-        checkLabel: "매 개선 단계마다 똑같은 기준표로 성능을 평가했나요?",
+        id: "house-demand",
+        name: "스마트 과학실 목표 소비 전력",
+        fixedValue: "10.0 kW 기준 자립률(%) 평가",
+        checkLabel: "목표 소비 전력(10.0 kW)을 고정하고 신재생 발전 효율을 비교했나요?",
+      },
+      {
+        id: "wind-hydrogen-baseline",
+        name: "풍력·수소 비교 기준 설정",
+        fixedValue: "풍속 6m/s · 수소 연료전지 2단계 기준",
+        checkLabel: "태양광 각도 실험 시 풍속과 수소 출력을 일정하게 고정했나요?",
       },
     ],
     dependentVariable: {
-      name: "문제 해결 성공률",
-      unit: "%",
+      name: "총 신재생 발전 전력",
+      unit: "kW",
       chartType: "bar",
     },
     safetyNotes: [
-      "모형 제작 시 칼·글루건 등 공구 사용에 주의하고, 친구의 아이디어를 존중하며 토의해요.",
+      "미래 과학 기술 설계 시 효율성뿐만 아니라 안전성과 생태계 보전 가치도 함께 점검해요.",
     ],
     inquiryTip:
-      "1차 설계에서 발견한 부족한 점을 과학 원리로 보완했을 때 성공률이 어떻게 올라갔는지 정리해 보세요!",
+      "태양광(각도), 풍력(풍속), 수소 연료전지(저장·발열) 3가지 친환경 에너지를 조합해 에너지 자립률 100%를 달성하는 최적 설계를 찾아보세요!",
     sampleConclusion:
-      "1차 설계(55%)의 오류를 센서 보정으로 개선하여 4차 설계(96%)에서는 미래 사회 문제 해결 성공률을 크게 높였습니다.",
+      "태양광 패널 각도를 15°(5.1kW)에서 90°(8.8kW)로 높이고 풍력·수소 연료전지를 함께 가동했을 때 에너지 자립률이 100%에 도달했습니다.",
     themeColor: "violet",
     iconName: "Sparkles",
-    simulateValue: (x) => Math.min(98, Math.round(42 + x * 13.5)),
+    simulateValue: (x) => {
+      const solar = 5.0 * Math.sin((Math.min(Math.max(x, 10), 90) * Math.PI) / 180);
+      const windBase = 1.8; // 6 m/s baseline
+      const hydrogenBase = 2.0; // level 2 baseline
+      return Number((solar + windBase + hydrogenBase).toFixed(1));
+    },
   },
 ];

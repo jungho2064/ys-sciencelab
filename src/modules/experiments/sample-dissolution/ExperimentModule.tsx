@@ -409,7 +409,7 @@ export default function SampleDissolutionModule(props: ExperimentModuleProps) {
               xValue={tempC}
               minX={20}
               maxX={80}
-              solute={solute}
+              solute={solute === "소금" ? "소금" : "설탕"}
               waterVolumeMl={waterVolumeMl}
               spoons={spoons}
               dissolvedSpoons={dissolvedSpoons}

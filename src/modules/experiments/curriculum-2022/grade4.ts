@@ -1,7 +1,7 @@
 import type { ExperimentConfig } from "../types";
 
 export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
-  // 4학년 1학기 (1~4단원)
+  // 4학년 1학기 (1~4단원: [4과09] ~ [4과12])
   {
     id: "g4-1-magnet",
     grade: 4,
@@ -11,52 +11,54 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     domain: "운동과 에너지",
     curriculum: "2022개정",
     scenePreset: "bar-magnet",
-    title: "자석의 부위 및 거리에 따라 붙는 클립의 수",
-    subtitle: "막대자석에서 클립이 가장 많이 붙는 부분과 거리에 따른 힘의 크기는 어떻게 다를까요?",
+    title: "막대·말굽자석 극 배치와 거리에 따른 클립 인력·척력, 철가루 자기력선, 나침반",
+    subtitle:
+      "자석의 N극·S극 배치와 거리에 따라 철 클립, 철가루 자기력선, 주변 나침반 바늘은 어떻게 반응할까요?",
     achievementStandard: {
       code: "[4과09-01]",
       relatedCodes: ["[4과09-01]", "[4과09-02]", "[4과09-03]"],
       description:
-        "자석과 여러 가지 물체를 가까이했을 때 나타나는 현상을 관찰하고, 자석과 자석에 붙는 물체 사이에 작용하는 힘의 특징을 말할 수 있다.",
+        "자석과 물체·자석 사이에 작용하는 인력과 척력, 자기력선 및 나침반의 성질을 실험으로 설명할 수 있다.",
     },
     independentVariables: [
       {
         id: "magnet-distance",
-        name: "자석과 클립 사이의 거리",
+        name: "자석 극과 클립 사이의 거리",
         unit: "cm",
         presetValues: [0, 1, 2, 3, 4],
         min: 0,
         max: 4,
         step: 1,
-        description: "자석 끝(극)과 클립 사이의 거리를 0cm부터 4cm까지 띄워 측정해요.",
+        description:
+          "자석 끝(극)과 클립 사이의 거리를 0cm에서 4cm까지 띄우며 붙는 클립 수와 자기력선·나침반 바늘을 관찰해요.",
       },
     ],
     controlledVariables: [
       {
         id: "same-magnet",
-        name: "사용하는 막대자석의 종류",
-        fixedValue: "같은 크기의 막대자석 극 사용",
-        checkLabel: "실험 내내 같은 자석의 같은 극(끝부분)으로 측정했나요?",
+        name: "자석 종류와 세기",
+        fixedValue: "동일한 막대자석 또는 말굽자석 기준",
+        checkLabel: "거리 비교 시 같은 종류와 세기의 자석을 유지했나요?",
       },
       {
         id: "same-clips",
         name: "클립의 크기와 재질",
-        fixedValue: "작은 철 클립으로 통일",
-        checkLabel: "플라스틱 클립을 빼고 모두 같은 철 클립만 사용했나요?",
+        fixedValue: "같은 크기의 철 클립 20개 통일",
+        checkLabel: "모두 같은 철 클립만 사용해 공정하게 비교했나요?",
       },
     ],
     dependentVariable: {
-      name: "끌려와 붙은 클립 수",
+      name: "자석에 끌려와 붙은 클립 수",
       unit: "개",
       chartType: "bar",
     },
     safetyNotes: [
-      "자석을 떨어뜨리면 깨지거나 자력이 약해지므로 떨어지지 않게 조심해요.",
+      "자석을 떨어뜨리거나 강하게 부딪히면 깨지고 자력이 약해지므로 주의해요.",
     ],
     inquiryTip:
-      "자석이 물체와 떨어져 있어도 힘이 작용할까요? 거리가 멀어질수록 붙는 클립 수가 어떻게 줄어드는지 확인해 보세요!",
+      "N극과 S극을 마주하면 끌어당기고(인력), 같은 극끼리는 밀어내며(척력), 나침반의 N극은 항상 자석의 S극 쪽을 가리켜요!",
     sampleConclusion:
-      "자석과 클립 거리가 0cm일 때 16개 붙었지만, 3cm(2개), 4cm(0개)로 멀어질수록 자석의 힘이 빠르게 약해졌습니다.",
+      "거리가 0cm(16개)에서 4cm(0개)로 멀어질수록 자석의 힘이 급격히 약해졌고, 철가루와 나침반 바늘이 N극에서 S극 방향 자기력선을 따라 정렬되었습니다.",
     themeColor: "sky",
     iconName: "Magnet",
     simulateValue: (x) => Math.max(0, Math.round(16 - x * 4.2)),
@@ -70,55 +72,64 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     domain: "물질",
     curriculum: "2022개정",
     scenePreset: "boiling-thermal",
-    title: "물이 끓을 때 가열 시간에 따른 물의 온도 변화",
-    subtitle: "물을 계속 가열하면 온도는 끝없이 올라갈까요, 끓는 동안 일정할까요?",
+    title: "가열·냉각 시간에 따른 물의 상태 변화(녹음·얼음·끓음·응결)와 온도·부피 변화",
+    subtitle:
+      "얼음을 가열하거나 물을 냉각할 때 물의 상태(얼음·물·수증기)와 온도, 부피는 어떻게 변할까요?",
     achievementStandard: {
       code: "[4과10-02]",
       relatedCodes: ["[4과10-01]", "[4과10-02]", "[4과10-03]"],
       description:
-        "물이 얼 때, 얼음이 녹을 때, 물이 증발할 때와 끓을 때, 수증기가 응결할 때의 변화를 관찰할 수 있다.",
+        "물이 얼거나 얼음이 녹을 때, 물이 증발하거나 끓을 때, 수증기가 응결할 때의 상태·온도·부피 변화를 관찰하여 설명할 수 있다.",
     },
     independentVariables: [
       {
         id: "heating-minutes",
-        name: "물을 가열한 시간",
+        name: "가열(또는 냉각) 경과 시간",
         unit: "분",
         presetValues: [0, 2, 4, 6, 8, 10],
         min: 0,
         max: 10,
         step: 2,
-        description: "초시계를 보며 2분마다 비커 속 물의 온도를 측정해요.",
+        description:
+          "0분(얼음 -2°C)에서 10분(끓는 물·수증기 100°C)까지 상태 변화와 온도·비커 속 부피 변화를 함께 측정해요.",
       },
     ],
     controlledVariables: [
       {
         id: "water-vol-100",
-        name: "처음 물의 양",
-        fixedValue: "비커에 물 100mL로 일정",
-        checkLabel: "처음에 넣은 물의 양이 100mL인지 확인했나요?",
+        name: "처음 물(얼음)의 양",
+        fixedValue: "물 100mL 기준 동일 유지",
+        checkLabel: "처음 넣은 얼음·물의 양을 100mL 기준으로 똑같게 맞추었나요?",
       },
       {
         id: "heat-power",
-        name: "가열 장치(핫플레이트) 세기",
-        fixedValue: "가장 센 눈금으로 고정",
-        checkLabel: "실험하는 동안 가열 장치의 세기를 바꾸지 않았나요?",
+        name: "안전 가열장치 세기",
+        fixedValue: "일정한 가열 세기 유지",
+        checkLabel: "시간별 측정 동안 가열(또는 냉각) 조건을 일정하게 유지했나요?",
       },
     ],
     dependentVariable: {
-      name: "물의 온도",
+      name: "비커 속 물·얼음 온도",
       unit: "°C",
       chartType: "line",
     },
     safetyNotes: [
-      "보안경과 내열 장갑을 꼭 착용하고, 뜨거운 수증기에 손을 가까이 대지 않아요.",
+      "보안경과 내열 장갑을 착용하고, 안전 가열장치와 뜨거운 비커·수증기에 화상을 입지 않게 조심해요.",
     ],
     inquiryTip:
-      "물이 100°C 근처에서 보글보글 끓기 시작한 6분, 8분, 10분일 때의 온도를 유심히 관찰해 보세요!",
+      "물이 얼면 부피가 약 8% 늘어나고(100mL→108mL), 물이 100°C에서 끓어 수증기로 날아가면 비커 속 물의 부피는 점점 줄어든다는 점을 확인해 보세요!",
     sampleConclusion:
-      "0분(22°C)부터 6분(100°C)까지는 온도가 계속 올랐지만, 물이 끓기 시작한 6분~10분 동안은 100°C로 온도가 일정하게 유지되었습니다.",
+      "가열 시 0분(-2°C 얼음)→2분(0°C 녹음)→6분(68°C 물)→8~10분(99~100°C 끓음)으로 상태가 변했고, 냉각해 얼음이 되면 부피가 늘어났습니다.",
     themeColor: "sky",
     iconName: "Thermometer",
-    simulateValue: (x) => Math.min(100, Math.round(22 + x * 13)),
+    simulateValue: (x) => {
+      if (x <= 0) return -2;
+      if (x <= 2) return 0;
+      if (x <= 4) return 32;
+      if (x <= 6) return 68;
+      if (x <= 8) return 99;
+      return 100;
+    },
   },
   {
     id: "g4-1-land-change",
@@ -129,55 +140,57 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     domain: "지구와 우주",
     curriculum: "2022개정",
     scenePreset: "land-erosion",
-    title: "빗면 경사도에 따라 흐르는 물이 모래를 깎고 쌓는 거리",
-    subtitle: "강 상류(가파른 곳)와 하류(완만한 곳)에서는 흐르는 물의 작용이 어떻게 다를까요?",
+    title: "유수대 경사도·물의 양에 따른 침식·운반·퇴적 지형 및 화산·지진 분출",
+    subtitle:
+      "경사 모래 언덕에 흐르는 물의 양과 경사도를 바꾸면 침식·퇴적 지형과 화산·지진 모형은 어떻게 변할까요?",
     achievementStandard: {
       code: "[4과11-01]",
       relatedCodes: ["[4과11-01]", "[4과11-02]", "[4과11-03]", "[4과11-04]"],
       description:
-        "흐르는 물의 작용과 강 주변 지형의 특징을 관련지을 수 있다.",
+        "흐르는 물에 의한 침식·운반·퇴적 작용과 화산 활동·지진으로 인한 지표면 변화를 설명할 수 있다.",
     },
     independentVariables: [
       {
         id: "slope-angle",
-        name: "모래판의 기울기 각도",
+        name: "유수대 모래 언덕 경사도",
         unit: "°",
         presetValues: [10, 20, 30, 40],
         min: 10,
         max: 40,
         step: 10,
-        description: "모래판 아래 받침대 높이를 높여 경사도를 다르게 해요.",
+        description:
+          "경사도를 10°에서 40°까지 높이며 상류 침식 골짜기 깊이와 하류 퇴적 삼각주를 관찰해요.",
       },
     ],
     controlledVariables: [
       {
         id: "water-flow",
-        name: "흘려보내는 물의 양과 높이",
-        fixedValue: "물 300mL를 같은 높이에서 천천히 붓기",
-        checkLabel: "모든 기울기에서 같은 양의 물을 같은 높이에서 부었나요?",
+        name: "흘려보내는 물의 양",
+        fixedValue: "보통 유량(300mL) 기준 고정",
+        checkLabel: "경사도 비교 시 흘려보내는 물의 양을 일정하게 유지했나요?",
       },
       {
         id: "sand-shape",
-        name: "처음 모래 언덕의 모양과 길이",
+        name: "처음 모래 언덕 두께",
         fixedValue: "두께 3cm로 평평하게 다진 모래판",
-        checkLabel: "매 실험 전에 모래판을 같은 모양과 두께로 다졌나요?",
+        checkLabel: "매 실험 전 모래 언덕을 같은 모양으로 평평하게 다졌나요?",
       },
     ],
     dependentVariable: {
-      name: "모래가 깎여 패인 깊이",
+      name: "상류 모래 침식 골짜기 깊이",
       unit: "mm",
       chartType: "line",
     },
     safetyNotes: [
-      "물과 흙이 바닥에 튀어 미끄러지지 않도록 받침 쟁반을 깔고 실험해요.",
+      "화산 분출 모형 실험 시 보안경을 쓰고 물과 모래가 바닥에 튀지 않게 조심해요.",
     ],
     inquiryTip:
-      "경사가 가팔라질수록(40°) 물이 빠르게 흘러 땅을 깎는(침식) 힘이 얼마나 커지는지 비교해 보세요!",
+      "상류(가파른 곳)는 침식이 활발해 V자 골짜기가 깊어지고, 하류(완만한 곳)는 운반된 모래가 쌓여 퇴적 지형이 넓어져요!",
     sampleConclusion:
-      "기울기가 10°일 때는 4mm만 깎였지만, 40°로 가파를수록 22mm까지 깊게 깎여 물의 빠르기가 침식 작용을 크게 만든다는 것을 알았습니다.",
+      "경사도가 10°(5mm)에서 40°(22mm)로 가파를수록 유속이 빨라져 상류 침식 깊이가 깊어지고 하류 퇴적층이 크게 넓어졌습니다.",
     themeColor: "sky",
     iconName: "Mountain",
-    simulateValue: (x) => Math.round(x * 0.55 - 1),
+    simulateValue: (x) => Math.round(x * 0.55),
   },
   {
     id: "g4-1-microbes",
@@ -188,63 +201,60 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     domain: "생명",
     curriculum: "2022개정",
     scenePreset: "microbe-mold",
-    title: "온도와 습도 조건에 따른 빵 곰팡이(균류) 번식 면적",
-    subtitle: "곰팡이와 세균은 어떤 온도 환경에서 가장 빠르게 자랄까요?",
+    title: "3D 실체(×20)·광학(×40~×400) 현미경 배율·초점 조절로 곰팡이·해캄·짚신벌레 관찰",
+    subtitle:
+      "실체 현미경(×20~×40)과 광학 현미경(×40·×100·×400)으로 초점을 맞추면 곰팡이·해캄·짚신벌레는 어떤 구조로 보일까요?",
     achievementStandard: {
       code: "[4과12-01]",
       relatedCodes: ["[4과12-01]", "[4과12-02]", "[4과12-03]"],
       description:
-        "균류·원생생물·세균을 관찰하여 특징과 사는 곳을 설명할 수 있다.",
+        "실체 현미경과 광학 현미경을 이용해 균류(곰팡이), 원생생물(해캄·짚신벌레)의 생김새를 관찰하고 특징을 설명할 수 있다.",
     },
     independentVariables: [
       {
-        id: "storage-temp",
-        name: "식빵 보관 온도",
-        unit: "°C",
-        presetValues: [4, 15, 25, 35],
-        min: 4,
-        max: 35,
-        step: 5,
-        description: "냉장 온도(4°C)부터 서늘한 곳(15°C), 따뜻하고 습한 곳(25~35°C)을 비교해요.",
+        id: "magnification",
+        name: "현미경 관찰 배율 (실체 ×20 · 광학 ×40/×100/×400)",
+        unit: "배",
+        presetValues: [20, 40, 100, 400],
+        min: 20,
+        max: 400,
+        step: 20,
+        description:
+          "초등 과학실 표준 배율인 ×20(실체 현미경)과 ×40·×100·×400(광학 현미경)에서 초점을 맞추어 시야 속 크기를 비교해요.",
       },
     ],
     controlledVariables: [
       {
-        id: "bread-moisture",
-        name: "식빵에 뿌린 물의 양",
-        fixedValue: "분무기로 2번씩 동일 분사",
-        checkLabel: "모든 식빵 조각에 물의 양을 똑같이 적셔 밀봉했나요?",
+        id: "same-specimen",
+        name: "관찰하는 미생물 표본 종류",
+        fixedValue: "동일한 표본 고정",
+        checkLabel: "배율을 바꿔 비교할 때 같은 미생물 표본을 유지했나요?",
       },
       {
-        id: "observe-days",
-        name: "관찰 기간",
-        fixedValue: "5일 뒤 모눈종이로 면적 측정",
-        checkLabel: "모두 똑같이 5일 뒤에 지퍼백을 열지 않고 측정했나요?",
+        id: "focus-sharpness",
+        name: "초점 선명도 맞춤",
+        fixedValue: "조동·미동 나사로 선명도 95% 이상 조절",
+        checkLabel: "배율을 바꾼 뒤 초점 나사를 돌려 또렷하게 맞춘 후 관찰했나요?",
       },
     ],
     dependentVariable: {
-      name: "곰팡이가 핀 면적",
-      unit: "cm²",
-      chartType: "bar",
+      name: "시야 속 관찰 표본 겉보기 크기",
+      unit: "mm",
+      chartType: "line",
     },
     safetyNotes: [
-      "곰팡이가 핀 지퍼백은 절대 열거나 냄새를 맡지 말고 관찰 후 안전하게 폐기해요.",
+      "고배율 대물렌즈로 돌릴 때 표본 유리(프레파라트)에 부딪혀 깨지지 않게 옆에서 보며 조절해요.",
     ],
     inquiryTip:
-      "음식을 냉장고(4°C)에 보관하면 왜 상하지 않고 오래가는지 실험 수치로 설명해 보세요!",
+      "곰팡이는 실체 현미경(×20~×40)으로, 아주 작은 해캄·짚신벌레는 광학 현미경(×100~×400)으로 관찰하면 균사·나선형 엽록체·섬모가 또렷하게 보여요!",
     sampleConclusion:
-      "4°C에서는 0cm²로 곰팡이가 생기지 않았으나, 따뜻하고 습한 25°C(14cm²)와 35°C(19cm²)에서 곰팡이가 크게 번식했습니다.",
+      "배율을 ×20(0.6mm)→×40(1.2mm)→×100(3.0mm)→×400(12.0mm)으로 높일수록 표본이 크게 확대되어 내부 구조까지 관찰할 수 있었습니다.",
     themeColor: "sky",
     iconName: "Leaf",
-    simulateValue: (x) => {
-      if (x <= 6) return 0;
-      if (x <= 18) return 4;
-      if (x <= 28) return 14;
-      return 19;
-    },
+    simulateValue: (x) => Number((x * 0.03).toFixed(1)),
   },
 
-  // 4학년 2학기 (1~4단원)
+  // 4학년 2학기 (1~4단원: [4과13] ~ [4과16])
   {
     id: "g4-2-night-sky",
     grade: 4,
@@ -254,32 +264,34 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     domain: "지구와 우주",
     curriculum: "2022개정",
     scenePreset: "astronomy-moon",
-    title: "음력 날짜에 따른 달의 밝은 부분(위상) 비율 변화",
-    subtitle: "음력 초승(2일)부터 보름(15일), 그믐(27일)까지 달의 모양은 어떻게 변할까요?",
+    title: "3D 천구 돔·천체 망원경으로 달 위상·북두칠성·카시오페이아·행성 관측",
+    subtitle:
+      "관측 시각과 방위각, 음력 날짜에 따라 밤하늘의 달, 북극성 주변 별자리, 행성(목성·토성)은 어떻게 움직일까요?",
     achievementStandard: {
       code: "[4과13-01]",
       relatedCodes: ["[4과13-01]", "[4과13-02]", "[4과13-03]"],
       description:
-        "달의 모양과 표면, 달의 위상변화를 관찰하여 밤하늘 관찰에 흥미를 가질 수 있다.",
+        "달의 모양과 위치 변화, 북극성 주변 별자리(북두칠성·카시오페이아자리)의 회전, 행성 관측 특징을 설명할 수 있다.",
     },
     independentVariables: [
       {
         id: "lunar-day",
-        name: "음력 날짜",
+        name: "음력 날짜 (달의 위상 관측)",
         unit: "일",
         presetValues: [2, 8, 15, 22, 28],
         min: 1,
         max: 29,
         step: 1,
-        description: "음력 2일(초승달)부터 15일(보름달), 28일(그믐달)까지 관찰해요.",
+        description:
+          "음력 2일(초승달)부터 15일(보름달), 28일(그믐달)까지 달의 밝은 면적 비율과 하늘 위치 변화를 관측해요.",
       },
     ],
     controlledVariables: [
       {
         id: "observe-place",
-        name: "관측 방향과 기준",
-        fixedValue: "남쪽 하늘을 바라보며 관찰",
-        checkLabel: "매일 밤 같은 방향(남쪽 하늘 기준)으로 달 모양을 기록했나요?",
+        name: "관측 시각과 방향 기준",
+        fixedValue: "매일 같은 시각(21시)·남쪽/북쪽 하늘 기준",
+        checkLabel: "달 모양 비교 시 같은 관측 시각과 기준 방향에서 기록했나요?",
       },
     ],
     dependentVariable: {
@@ -288,12 +300,12 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
       chartType: "line",
     },
     safetyNotes: [
-      "밤하늘을 실제 관측할 때는 반드시 보호자와 함께 안전하고 어두운 공터에서 관찰해요.",
+      "야간 천체 관측 시 보호자와 동행하고, 낮에는 절대 천체 망원경으로 태양을 보지 않아요.",
     ],
     inquiryTip:
-      "음력 15일을 중심으로 달이 점점 차올랐다가 다시 작아지는 주기적 규칙성을 찾아보세요!",
+      "북쪽 하늘의 북두칠성과 카시오페이아자리는 북극성을 중심으로 1시간에 15°씩 반시계 방향으로 회전하며, 행성(목성·토성)은 별과 달리 고리·줄무늬가 보여요!",
     sampleConclusion:
-      "음력 2일(8%)에서 8일(50% 상현달)을 거쳐 15일(100% 보름달)에 가장 둥글어졌다가 28일(5%)로 다시 줄어드는 규칙성이 있습니다.",
+      "음력 2일(3%)→8일(46% 상현달)→15일(100% 보름달)→22일(55% 하현달)→28일(5%)로 달의 위상이 주기적으로 변하고, 북쪽 별자리는 북극성 주위를 반시계 방향으로 회전했습니다.",
     themeColor: "sky",
     iconName: "Sparkles",
     simulateValue: (x) =>
@@ -308,46 +320,48 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     domain: "생명",
     curriculum: "2022개정",
     scenePreset: "plant-growth",
-    title: "햇빛(비생물 요소)의 양에 따른 식물 싹의 잎 색과 생장량",
-    subtitle: "생물 요소(식물)는 비생물 요소인 햇빛의 양에 따라 얼마나 다르게 자랄까요?",
+    title: "3D 테라리움·연못 생태계의 빛·물·온도 및 먹이사슬 생태 평형",
+    subtitle:
+      "빛·물·온도와 먹이사슬 개체 수를 바꾸면 생산자·소비자·분해자의 생태계 평형은 어떻게 변할까요?",
     achievementStandard: {
       code: "[4과14-01]",
       relatedCodes: ["[4과14-01]", "[4과14-02]", "[4과14-03]"],
       description:
-        "생태계의 구성 요소를 조사하여 생물 요소와 비생물 요소로 분류하고 관계를 설명할 수 있다.",
+        "생태계의 비생물 요소(빛·물·온도)와 생물 요소(생산자·소비자·분해자)의 먹이 관계 및 생태계 평형을 설명할 수 있다.",
     },
     independentVariables: [
       {
         id: "sunlight-hours",
-        name: "하루 동안 햇빛을 쬐어 준 시간",
+        name: "하루 햇빛 비추는 시간 (비생물 요소)",
         unit: "시간",
         presetValues: [0, 2, 4, 8],
         min: 0,
         max: 8,
         step: 2,
-        description: "어둠 상자(0시간)부터 햇빛이 잘 드는 곳(8시간)까지 다르게 해요.",
+        description:
+          "테라리움·연못 생태계의 햇빛 시간(0~8시간), 물·온도·소비자 개체 수를 조절해 생태계 평형 지수를 관찰해요.",
       },
     ],
     controlledVariables: [
       {
         id: "same-soil-water",
-        name: "흙의 양과 물 주는 양",
-        fixedValue: "모든 화분 같은 흙·매일 물 20mL",
-        checkLabel: "햇빛 시간 외에 물과 흙, 온도는 모두 똑같이 유지했나요?",
+        name: "물과 온도 조건",
+        fixedValue: "적당한 물(보통) · 22°C 기준 유지",
+        checkLabel: "햇빛 시간 비교 시 물과 온도 조건을 같게 유지했나요?",
       },
     ],
     dependentVariable: {
-      name: "일주일 후 줄기 굵기·생장 지수",
+      name: "생산자 생장·생태 평형 지수",
       unit: "점",
       chartType: "bar",
     },
     safetyNotes: [
-      "화분이 창틀에서 떨어지지 않도록 안전한 실내 받침대 위에 올려 두어요.",
+      "관찰한 연못·테라리움 생물은 실험 후 원래의 자연 환경이나 안전 사육장에 돌려보내요.",
     ],
     inquiryTip:
-      "햇빛을 받지 못한 식물의 잎 색깔과 굵기가 햇빛을 충분히 받은 식물과 어떻게 다른가요?",
+      "햇빛과 물이 충분해야 생산자(식물)가 잘 자라 1차·2차 소비자와 분해자(버섯·세균)까지 생태계 평형이 건강하게 유지돼요!",
     sampleConclusion:
-      "햇빛이 0시간일 때는 노랗고 가늘게(생장지수 2점) 자랐지만, 8시간 햇빛을 받은 식물은 초록빛으로 튼튼하게(9점) 자랐습니다.",
+      "햇빛이 0시간(2점)일 때는 식물이 시들어 소비자가 줄었지만, 8시간(9점)과 적당한 물·온도에서는 생산자·소비자·분해자가 평형을 이루었습니다.",
     themeColor: "sky",
     iconName: "Leaf",
     simulateValue: (x) => Math.min(10, Math.round(2 + x * 0.9)),
@@ -361,49 +375,54 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     domain: "물질",
     curriculum: "2022개정",
     scenePreset: "balloon-gas",
-    title: "물의 온도에 따른 풍선(공기)의 부피 변화",
-    subtitle: "공기가 담긴 페트병을 차가운 물과 뜨거운 물에 넣으면 기체의 부피는 어떻게 변할까요?",
+    title: "3D 수상 치환 산소·이산화탄소 발생 및 압력·온도에 따른 주사기 기체 부피",
+    subtitle:
+      "수상 치환 장치로 산소·이산화탄소를 모으고, 주사기 피스톤의 압력과 온도를 바꾸면 기체의 부피는 어떻게 변할까요?",
     achievementStandard: {
       code: "[4과15-02]",
       relatedCodes: ["[4과15-01]", "[4과15-02]", "[4과15-03]", "[4과15-04]"],
       description:
-        "온도나 압력에 따라 기체의 부피가 달라지는 현상을 관찰하고, 우리 주변에서 예를 찾을 수 있다.",
+        "산소와 이산화탄소를 발생시켜 성질을 확인하고, 압력과 온도에 따른 기체의 부피 변화를 설명할 수 있다.",
     },
     independentVariables: [
       {
-        id: "bath-temp",
-        name: "수조 속 물의 온도",
-        unit: "°C",
-        presetValues: [10, 30, 50, 70],
-        min: 10,
-        max: 70,
-        step: 10,
-        description: "얼음물(10°C)부터 뜨거운 물(70°C)까지 수조 온도를 높여가며 측정해요.",
+        id: "piston-push-level",
+        name: "주사기 피스톤 누르는 세기 (1:안누름 2:약하게 3:보통 4:힘껏)",
+        unit: "단계",
+        presetValues: [1, 2, 3, 4],
+        min: 1,
+        max: 4,
+        step: 1,
+        description:
+          "끝을 막은 60mL 플라스틱 주사기를 손힘 1단계(안 누름)부터 4단계(힘껏 누름)까지 누르며 기체 부피 변화를 관찰해요.",
       },
     ],
     controlledVariables: [
       {
-        id: "same-bottle",
-        name: "페트병 크기와 고무풍선",
-        fixedValue: "500mL 페트병 입구에 풍선 1개 밀봉",
-        checkLabel: "같은 크기의 페트병과 고무풍선으로 공기가 새지 않게 했나요?",
+        id: "same-syringe-air",
+        name: "주사기 속 처음 공기 양과 밀봉",
+        fixedValue: "실온 20°C 기준 60mL 밀봉",
+        checkLabel: "주사기 끝을 고무마개로 막아 공기가 새지 않게 고정했나요?",
       },
     ],
     dependentVariable: {
-      name: "고무풍선 둘레 길이",
-      unit: "cm",
+      name: "주사기 속 기체의 부피",
+      unit: "mL",
       chartType: "line",
     },
     safetyNotes: [
-      "뜨거운 물 수조에 손을 직접 넣지 말고 장갑이나 집게를 사용해요.",
+      "묽은 과산화수소수(산소 발생)나 식초·탄산수소나트륨을 다룰 때 보안경과 장갑을 착용해요.",
     ],
     inquiryTip:
-      "찌그러진 탁구공을 뜨거운 물에 넣으면 왜 다시 펴지는지 실험 결과와 연결해 보세요!",
+      "주사기 피스톤을 세게 누를수록 공기 부피가 60mL에서 약 30mL까지 줄어들고, 따뜻한 물(40~50°C)에 담그면 부피가 조금 커져요!",
     sampleConclusion:
-      "수조의 물 온도가 10°C(둘레 14cm)에서 70°C(둘레 23cm)로 높아질수록 병 속 기체의 부피가 커져 풍선이 더 크게 부풀었습니다.",
+      "주사기 피스톤을 1단계(60mL)→2단계(48mL)→3단계(38mL)→4단계(30mL)로 세게 누를수록 기체의 부피가 점점 줄어들었습니다.",
     themeColor: "sky",
     iconName: "Wind",
-    simulateValue: (x) => Number((12.5 + x * 0.15).toFixed(1)),
+    simulateValue: (x) => {
+      const map: Record<number, number> = { 1: 60, 2: 48, 3: 38, 4: 30 };
+      return map[Math.round(x)] ?? 60;
+    },
   },
   {
     id: "g4-2-climate",
@@ -414,48 +433,50 @@ export const GRADE_4_2022_CONFIGS: ExperimentConfig[] = [
     domain: "과학과 사회",
     curriculum: "2022개정",
     scenePreset: "climate-greenhouse",
-    title: "온실기체(이산화탄소) 유무에 따른 페트병 내부 온도 상승",
-    subtitle: "공기만 든 병과 이산화탄소를 채운 병에 햇빛(적외선 등)을 비추면 온도는 어떻게 다를까요?",
+    title: "3D 지구 대기 온실효과 모형: CO₂ 농도에 따른 빙하 면적·해수면·지면 온도",
+    subtitle:
+      "지구 대기 중 이산화탄소(CO₂) 농도가 높아지면 적외선 재방출, 빙하 면적, 해수면 높이, 평균 지면 온도는 어떻게 변할까요?",
     achievementStandard: {
       code: "[4과16-01]",
       relatedCodes: ["[4과16-01]", "[4과16-02]", "[4과16-03]"],
       description:
-        "기후 변화 현상을 이해하고, 인간 활동이 지구 기후 변화에 미치는 영향과 대응 방법을 탐구할 수 있다.",
+        "온실효과와 기후 변화 현상을 이해하고, 이산화탄소 증가가 빙하·해수면·기온에 미치는 영향과 대응 방법을 설명할 수 있다.",
     },
     independentVariables: [
       {
-        id: "lamp-time",
-        name: "전등(햇빛 모형)을 비춘 시간",
-        unit: "분",
-        presetValues: [0, 2, 4, 6, 8],
-        min: 0,
-        max: 8,
-        step: 2,
-        description: "탄산음료 기체(이산화탄소)가 든 병의 온도 변화를 2분마다 기록해요.",
+        id: "co2-ppm",
+        name: "대기 중 이산화탄소(CO₂) 농도",
+        unit: "ppm",
+        presetValues: [280, 420, 560, 700],
+        min: 280,
+        max: 700,
+        step: 20,
+        description:
+          "산업화 이전(280ppm), 현재(420ppm), 미래 고배출(560~700ppm)에 따른 지구 평균 기온·빙하·해수면 변화를 비교해요.",
       },
     ],
     controlledVariables: [
       {
-        id: "lamp-distance",
-        name: "전등과 페트병 사이 거리",
-        fixedValue: "20cm 거리에서 수직으로 비추기",
-        checkLabel: "전등과 두 페트병 사이의 거리를 20cm로 똑같게 맞췄나요?",
+        id: "solar-constant",
+        name: "지구로 들어오는 태양 복사 에너지",
+        fixedValue: "일정한 태양광 세기 100% 유지",
+        checkLabel: "태양광 세기를 일정하게 두고 대기 CO₂ 농도만 바꿔 비교했나요?",
       },
     ],
     dependentVariable: {
-      name: "이산화탄소 병 내부 온도",
+      name: "지구 평균 지면 온도",
       unit: "°C",
       chartType: "line",
     },
     safetyNotes: [
-      "전등 갓이 매우 뜨거울 수 있으므로 전구를 맨손으로 만지지 않아요.",
+      "기후 위기 대응을 위해 생활 속 에너지 절약과 대중교통·재활용 실천 방안을 함께 토의해요.",
     ],
     inquiryTip:
-      "일반 공기 병보다 온실기체가 많은 병의 온도가 몇 °C 더 높게 올라가는지 살펴보고 생활 속 탄소 줄이기 방법을 떠올려 보세요!",
+      "CO₂ 온실가스층이 두꺼워지면 우주로 나가야 할 지구 열(적외선)이 다시 지표로 되돌아와 빙하가 녹고 해수면이 상승해요!",
     sampleConclusion:
-      "이산화탄소가 채워진 병은 0분(23°C)에서 8분(34°C)까지 빠르게 올라, 온실기체가 많아질수록 지구의 온도가 상승함을 확인했습니다.",
+      "대기 CO₂ 농도가 280ppm(13.8°C)에서 700ppm(18.0°C)으로 높아질수록 온실효과가 강해져 극지방 빙하가 크게 줄고 해수면이 상승했습니다.",
     themeColor: "sky",
     iconName: "Globe",
-    simulateValue: (x) => Number((23 + x * 1.4).toFixed(1)),
+    simulateValue: (x) => Number((13.8 + ((x - 280) / 420) * 4.2).toFixed(1)),
   },
 ];
